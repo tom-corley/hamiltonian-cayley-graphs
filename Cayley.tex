@@ -1,0 +1,306 @@
+\clearpage
+\section{Cayley Graphs}
+Motivated by  an understanding of how groups can act on graphs, we are now ready to tackle the central objects of discussion in this body of work, Cayley Graphs. We will begin with a definition and a few basic results and then go on to examine the links between vertex-transitive graphs and Cayley graphs.
+
+\subsection{Properties of Cayley Graphs}
+
+\begin{definition}
+Let $G$ be a finite group, and $X\subset G$ a non empty subset contained within. The directed Cayley Graph or Cayley digraph $C(G,X)$ is the graph with vertex set $G$ and edge set $\{(g,gx): g \in G, x \in X\}$. 
+
+A Cayley graph is an undirected Cayley digraph. 
+
+We will call a arbitrary graph, a Cayley graph, if there exists some finite group $G$ and subset thereof $X$ such that the graph is isomorphic to $C(G,X)$
+\end{definition}
+
+\begin{lemma} 
+A Cayley digraph $C(G,X)$ is undirected, and therefore a Cayley graph, if and only if the generating set is closed under inverses.
+\end{lemma}
+
+\begin{proof}
+Fix an edge $gx = h$ for arbitrary pair of elements $g,h \in G$ and  generator $x \in X$. A reverse edge exists if and only if there is some $y \in X$ such that $hy = gxy = g \iff xy = 1_G \iff y = x^{-1}$. Thus we require $x^{-1} \in X$ for all $x \in X$.
+\end{proof}
+
+We can think of moving along an edge as multiplying an element $g$ by a generator $x$. It is common to colour the edges of the graph according to the corresponding generating element. We will sometimes refer to $X$ as the generator set, to highlight the fact it is not necessarily a generating set for $G$. 
+
+If the identity $1_G$ is included in $X$, each vertex becomes self-adjacent, so most definitions do not allow for this degenerate case by requiring that $1_G \notin X$, which will be implicit in any Cayley graphs we define going forward.
+
+It should be clear that Cayley graphs are regular, as for any given vertex $g \in G$, there is exactly one outward edge for each generator $x \in X$. Note that there cannot be duplicate edges, as two outward edges from $g$ corresponding to two generators, say $x_1, x_2$ leading to the same vertex would imply $gx_1 = gx_2 \implies x_1 = x_2$, and thus they are the same edge. 
+
+The family of Cayley graphs on the additive cyclic groups $\mathbb{Z}_n$, often called the circulant graphs, provide a few helpful introductory examples. Depending on which generating set is used, several of the aforementioned graph families from the previous section may be expressed as circulant graphs.
+\begin{enumerate}
+	\item The family of cycles are formed by taking the generators $\pm 1$, giving $C_n \cong C(\mathbb{Z}_n, \{1, n-1\})$
+	\item The family of complete graphs are formed by taking the whole group, except for the identity, as the generator set, giving $K_n \cong C(\mathbb{Z}_n, \mathbb{Z}_n \setminus \{1_G\})$
+	\item The family of empty graphs are formed by taking an empty set as the generator set, giving $O_n \cong C(\mathbb{Z}_n, \emptyset)$
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8]
+
+% --------- C(Z8, {±1}) ----------
+\foreach \i in {0,...,7} {
+    \coordinate (A\i) at (45*\i:2);
+    \draw[fill=black] (A\i) circle (2pt);
+}
+\foreach \i in {0,...,6} {
+    \draw (A\i) -- (A\the\numexpr \i+1 \relax);
+}
+\draw (A7) -- (A0);
+\foreach \i in {1,...,7} {
+    \draw (A\i) -- (A\the\numexpr \i-1 \relax);
+}
+\draw (A0) -- (A7);
+\node at (0,-2.7) {\( C(\mathbb{Z}_8, \{\pm 1\}) \)};
+
+% --------- C(Z8, Z8) – Complete graph ----------
+\begin{scope}[shift={(6.5,0)}]
+\foreach \i in {0,...,7} {
+    \coordinate (B\i) at (45*\i:2);
+    \draw[fill=black] (B\i) circle (2pt);
+}
+\foreach \i in {0,...,7} {
+    \foreach \j in {0,...,7} {
+        \ifnum\i<\j
+            \draw (B\i) -- (B\j);
+        \fi
+    }
+}
+\node at (0,-2.7) {\( C(\mathbb{Z}_8, \mathbb{Z}_8) \)};
+\end{scope}
+
+% --------- C(Z8, {}) – Empty graph ----------
+\begin{scope}[shift={(13,0)}]
+\foreach \i in {0,...,7} {
+    \coordinate (C\i) at (45*\i:2);
+    \draw[fill=black] (C\i) circle (2pt);
+}
+\node at (0,-2.7) {\( C(\mathbb{Z}_8, \emptyset) \)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Cayley graphs of \(\mathbb{Z}_8\) with generating sets \(\{\pm1\}\), \(\mathbb{Z}_8\), and \(\emptyset\).}
+\end{figure}
+
+As illustrated in the above examples, for a given group $G$, there are multiple choices for a generator set $X$, and thus multiple Cayley graphs. However, many of these are isomorphic, which motivates the following result:
+
+\begin{lemma}
+If $f$ is a group automorphism on $G$, then the Cayley graphs $C(G,X)$ and $C(G,f(X))$ are isomorphic.
+\end{lemma} 
+
+\begin{proof}
+We show that $f$ is also a graph isomorphism between the Cayley graphs $C(G,X)$ and $C(G, f(X))$. The vertex set $G$ is the same, so it remains to show that adjacency is preserved under this map. Two vertices $f(x), f(y)$ are adjacent in the second graph if and only if $f(x)^{-1}(f(y)) \in f(X)$. Using the properties of the group isomorphism $f$, we have
+\begin{align*}
+f(x)^{-1}(f(y)) = f(x^{-1})f(y) = f(x^{-1}y) 
+\end{align*}
+which this is true exactly when $x^{-1}y \in X$, which holds if and only if   $x$ and $y$ are adjacent in the original graph $C(G,X)$.
+\end{proof}
+
+We will now briefly go over a few more key properties of Cayley Graphs. 
+
+\begin{lemma}
+A Cayley graph $C(G,X)$ is connected if and only if $X$ is a generating set for $G$.
+\end{lemma}
+
+\begin{proof}
+First, assume $X$ is a generating set for $G$, and fix $g, h \in G$. We will show that there is a path between $g$ and $h$ in $C(G,X)$, and thus that $C(G,X)$ is connected. Note that $h = 1_G h = (gg^{-1})h = g(g^{-1}h)$. By assumption, $X$ generates $G$, so we can write $g^{-1}h = x_1\cdots x_n$ for some $x_i \in X$. Moving along these edges in order gives us the necessary path $(g, gx_1, \ldots, gx_1\cdots x_{n-1}, gx_1\cdots x_n = g(g^{-1}h) = h)$ from $g$ to $h$ in the graph.
+
+Conversely if $C(G,X)$ is connected, fix $g \in G$. Then by connectedness, there is some path of edges $(x_1, \ldots , x_n)$ for some $x_i \in X$ from $1_G$ to $g$. It then follows by the definition of a Cayley graph, that $g = x_1 \cdots x_n$, and so we have expressed an arbitrary element as a product of elements in $X$. Thus $X$ generates $G$. 
+\end{proof}
+
+Going forward, this result will often be used implicitly when we refer to a connected Cayley Graph.
+
+\begin{lemma}
+$C(G,G \setminus \{1_G\})$ is the complete graph on $|G|$ vertices.
+\end{lemma}
+\begin{proof}
+Fix distinct $g, h \in G$. Since $gh^{-1}\in G \setminus \{1_G\}$ and $g(g^{-1}h) = (gg^{-1})h = h$, there is an edge between an arbitrary $g$ and $h$, and thus the graph is complete.
+\end{proof} 
+
+The next property shows us that Cayley Graphs are in fact a sub-family of a type of graph we discussed in the previous chapter.
+
+\begin{lemma}
+Cayley Graphs are vertex-transitive
+\end{lemma}
+
+\begin{proof}
+Let $C(G,X)$ be a Cayley Graph. We want to show that its automorphism group acts transitively on $G$. Consider the map $\rho_y: G \to G$ defined by $\rho_y(g) = yg$ for some $y \in G$. This map defines a permutation of the vertices of the graph. We show that it also preserves adjacency and is thus a graph automorphism.
+
+Fix some distinct $g, h \in G$. We then deduce
+\begin{align*}
+(g,h) \in E(C(G,X)) 
+&\iff g^{-1}h \in X \iff g^{-1}y^{-1}yh \in X \\
+&\iff (yg)^{-1}(yh) \in X \iff \rho_y(g)^{-1} \rho_y(h) \in X \\
+&\iff (\rho_y(g), \rho_y(h)) \in E(C(G,X))
+\end{align*}
+as required, so $\rho_y \in Aut(C(G,X))$ for all $y \in G$.
+
+For an arbitrary pair $g,h \in G$, we have that $g^{\rho_{hg^{-1}}} = hg^{-1}g = h$. Thus $Aut(G)$ acts transitively on the Cayley Graph $C(G,X)$, and we conclude that $C(G,X)$ is vertex-transitive. 
+\end{proof}
+
+It is also important to be able to determine whether an arbitrary undirected graph is a Cayley Graph, and one of the main ways to prove one is, is by finding a group which acts regularly upon it.
+
+\begin{lemma}
+If a group $G$ acts regularly on a graph $(V,E)$, then $(V,E) \cong C(G,X)$ for some inverse closed subset $X = G\setminus \{1_G\}$  
+\end{lemma}
+
+\begin{proof}
+Fix $u \in V$, then for any $v \in V$, since the action of $G$ on $V$ is regular, we have by transitivity that there exists some $g \in G$ satisfying $u^g = v$. Furthermore, by semiregularity this $g$ is unique, to see this, assume $h$ also maps $u$ to $v$. Then,
+\begin{align*}
+u = u^{1_G} = u^{gg^{-1}} = ({u^g})^{g^-1} = (v)^{g^-1}= (u^h)^{g^{-1}} = u^{hg^{-1}}.
+\end{align*}  
+Thus $hg^{-1}$ fixes u, and so by semiregularity, $hg^-1 = 1_G \iff h = g$. Denote this unique element for some vertex $v$ by $g_v$. 
+
+Next, Define the set of these elements corresponding to vertices adjacent to $u$ by
+\begin{align*}
+X := \{g_v: (u,v) \in E\}.
+\end{align*}
+We will now show that the map from $(V,E) \to C(G, X) $ defined by $x \mapsto x_g$ is a graph isomorphism. First we show it is a bijection. Since $G$ acts regularly on $V$, as mentioned in a previous remark, we must have that $|G| = |V|$, so injectivity is sufficient. To see this, fix distinct $x, y \in V$. Then, since $u^{g_x} = x \neq y = u^{g_y}$, we have $g_x \neq g_y$. It remains to show the map preserves adjacency. Fix two elements $x,y \in V,E$. By the definition of a Cayley graph and how $X$ was defined, we have that
+\begin{align*}
+(x, y) \in E &\iff (x^{g_x^{-1}}, y^{g_x^{-1}}) \in E \iff (u, u^{g_y g_x^{-1}}) \in E \\
+&\iff g_y g_x^{-1} \in X \iff (g_x, g_y) \in E(C(G,X)),
+\end{align*}
+Where in the second step we used $x^{{g_x}^{-1}} = (u^{g_x})^{g_x^{-1}} = u^{g_xg_x^{-1}} = u^{1_G} = u$ and $y^{g_x^{-1}} = (u^{g_y})^{g_x^{-1}} = u^{g_yg^{-1}_x}$.
+
+Thus the graph $(V, E)$ is isomorphic to the Cayley graph $C(G,X)$. Since it is a simple graph, the set $X$ must be inverse closed and not include the identity.
+\end{proof}
+
+It is clear that one can encode many group structures in a graph, but to what extent can groups encode possible graph structures? In the late 1930s, A German-Chilean mathematician of Jewish descent, Robert (also known as Roberto) Frucht pondered this question in the late 1930s. He published the following result [13] in Chile, having fled Nazi Germany, and then Italy under Mussolini, due to the persecution of Jews during that period. We omit a proof here, but an interesting alternative proof of his result is given by Homans [14].
+
+\begin{theorem}[Frucht's Theorem]
+For any finite group $G$, there exists some connected Cayley Graph $(V,E)$ such that $Aut(V) \cong G$.
+\end{theorem}
+
+Frucht actually proved something slightly stronger in his seminal 1939 paper; that one can construct an infinite family of graphs with an automorphism group isomorphic to the given finite group. Later in the 20th century, Sabidussi [15] extended Frucht's Theorem to hold also for infinite groups.
+
+\subsection{A Non-Cayley Vertex-Transitive Graph}
+
+We have now seen that all Cayley Graphs are vertex transitive, so it is logical to then wonder whether the converse holds. The short answer is no. There are many vertex transitive graphs which are not Cayley graphs. However, in practice these can be reasonably difficult to find. McKay and Praeger [16] have produced a range of interesting constructions for infinite families of non-Cayley vertex transitive graphs, and surveyed a range of results on the orders for which non-Cayley vertex transitive graphs exist.
+
+The canonical example of a vertex-transitive graph which is not a Cayley graph is the Petersen Graph on ten vertices.
+
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=2, every node/.style={circle, fill=black, inner sep=1.5pt}]
+        % Outer pentagon (vertices O0 -- O4)
+        \foreach \i in {0,1,2,3,4} {
+            \node (O\i) at (90 - 72*\i:1) {};
+        }
+        
+        % Inner pentagon (vertices I0 -- I4)
+        \foreach \i in {0,1,2,3,4} {
+            \node (I\i) at (90 - 72*\i:0.5) {};
+        }
+        
+        % Outer cycle
+        \foreach \i in {0,1,2,3,4}{
+            \pgfmathtruncatemacro{\next}{mod(\i+1,5)}
+            \draw (O\i) -- (O\next);
+        }
+        
+        % Inner star (connecting vertices 2 apart)
+        \foreach \i in {0,1,2,3,4} {
+            \pgfmathtruncatemacro{\skip}{mod(\i+2,5)}
+            \draw (I\i) -- (I\skip);
+        }
+        
+        % Spokes: connect outer and inner
+        \foreach \i in {0,1,2,3,4} {
+            \draw (O\i) -- (I\i);
+        }
+    \end{tikzpicture}
+    \caption{The Petersen Graph}
+\end{figure}
+
+We will use the following short result subsequently.
+
+\begin{lemma}
+Every vertex in a Cayley Graph in an Abelian group $G$, such that $|X| \geq 3$ and is inverse-closed is contained within a four cycle.
+\end{lemma}
+
+\begin{proof}
+If the set $X$ contains at least three elements, then it must contain two which are not mutual inverses, say $a$ and $b$. Since these commute in an abelian group, the product $aba^{-1}b^{-1} = aa^{-1}bb^{-1} = 1$, so for any element $g \in G$, there is a four cycle $(g, ga, gab, gaba^{-1} = gb)$.
+\end{proof}
+
+\begin{lemma}
+The Petersen Graph is vertex-transitive but not a Cayley Graph
+\end{lemma}
+
+\begin{proof}
+The Petersen graph can be constructed by taking the vertex set to be the $\binom{5}{2} = 10$ subsets of $\{1,2,3,4,5\}$ of size two, and then connecting two subsets with an edge if and only if they are disjoint. $Sym(5)$ acts on $\{1,2,3,4,5\}$ and hence its subsets of size two, the vertex set of the Petersen graph. This action also preserves the structure of the graph. Let $\{a,b\}$, $\{c,d\}$ be disjoint, then for any $g \in Sym(5)$, by applying $g^{-1}$, we can see that $a^g = c^g \iff a = c$ and so on for the pairs $a,d$; $b,c$; and $c,d$. Thus $\{a,b\}^g$ and $\{c,d\}^g$ are disjoint if and only if $\{a,b\}$ and $\{c,d\}$ are.
+
+To show transitivity, again let $\{a,b\}, \{c,d\}$ be two subsets of size two, not necessarily distinct. We show that in any of the following cases on how they overlap, there is a automorphism $g \in Sym(5)$ which swaps them. If $|\{a,b,c,d\}| = 4$, then take $g = (a,c)(b,d)$. If instead $|\{a,b,c,d\}| = 3$, we may assume without loss of generality that $a=c$, then take $g = (b,d)$. Finally if $|\{a,b,c,d\}| = 2$, the two sets coincide. Thus the Petersen graph is vertex-transitive.
+
+For the second part of the proof, assume for a contradiction that there is some Cayley graph $C(G,X)$ isomorphic to the Petersen graph. $G$ is a group of order ten, so must be isomorphic to either the additive cyclic group $\mathbb{Z}_{10}$ or the dihedral group $D_5$ of symmetries on a pentagon.
+
+If $G = \mathbb{Z}_{10}$ then the Cayley graph is abelian, and thus by Lemma 3.10 every vertex in a Cayley Graph on $\mathbb{Z}_{10}$ is included in a cycle of length four. However, the Petersen graph does not contain any cycles of length four, and thus cannot be a Cayley Graph of $\mathbb{Z}_{10}$.
+
+Now instead assume $G = D_5$ = $<\sigma, \tau>$, where $\sigma$ is the rotation by $2\pi / 5$, and $\tau$ is a reflection. The Petersen graph is undirected and $3$-regular, so the generating set must be inverse closed, and therefore contains either $0$ or $2$ rotations. This because the rotations, which have order $5$, are not involutions, so must be coupled with their inverses. 
+
+In the latter case, it contains at least one reflection and one rotation, say $a$ and $b$, of orders $2$ and $5$ respectively. We also know that the product of a reflection and a rotation in the dihedral group is always itself a reflection, as $\sigma^i \tau  \sigma^j = \sigma^{i-j} \tau$. So we have that $(ab)^2 = 1$, and thus we can again form a four cycle $abab$, producing another contradiction to the fact that the Petersen graph does not have any $4$-cycles.
+
+Therefore we must have no rotations and three reflections. However, the sets of rotations and reflections then partition the vertex set as
+\begin{align*}
+reflection \times reflection = rotation \\
+rotation \times reflection = reflection
+\end{align*}
+so there are no edges between reflections or between rotations. Thus the given Cayley graph is bipartite. However, the Petersen Graph is certainly not bipartite as it contains cycles of odd length, namely of length $5$, giving a final contradiction.  
+
+We conclude that the Petersen Graph cannot be a Cayley Graph on any of the groups of order $10$, thus is follows that it is not a Cayley Graph.
+\end{proof}
+
+In the above proof, it was crucial that the action of $Sym(5)$ on the vertex set was transitive but not regular, as if it were regular, lemma 3.8 would have implied it was a Cayley Graph. Crucially, $S_5$ does not act semiregularly on the vertices of the Petersen Graph, as for example $\{4,5\}^{(1,2,3)} = {4,5}$ gives an example of a non-identity permutation which fixes an element.
+
+Though not all vertex transitive graphs are Cayley graphs, there is a weaker result relating the two families. 
+
+\begin{theorem}
+Every connected vertex-transitive graph is the image of a retraction from a Cayley Graph
+\end{theorem}
+
+\begin{proof}
+Let $(V,E)$ be a vertex set of a connected vertex-transitive graph, and $G$ be some subgroup of $Aut((V,E))$ acting transitively upon it. Fix some vertex $x \in V$, then by lemma 2.11, for any $y \in V$, the set of elements $g \in G$ such that $x^g = y$ form a right coset of $G_x$. Therefore we can define a suitable bijection between the right cosets of the stabiliser $\{G_xg: g \in G\}$ and the vertex set $V$. 
+
+In fact, the right multiplication action on $G$ on the cosets of $G_x$, is the same as the original action of $G$ on the vertex set $V$. To see this, note that for $g \in G$, $x^g = x \iff g \in G_x \iff G_xg = G_x$. 
+
+Now define 
+\begin{align*}
+X = \{g \in G : (x,x^g) \in E\},
+\end{align*}
+the set of permutations $g \in G$ which send $x$ to an adjacent vertex. This set is the union of permutations which map $x$ to $y$, for each $y \in V$ that is adjacent to $x$. Again by lemma 2.11, each of these sets are right cosets of $G_x$. $X$ is also disjoint from $G_x$, since $x$ is not self-adjacent. 
+
+Importantly, given two permutations $a, b \in G$ map $x$ to adjacent vertices, we have $(x^a,x^b) \in E \iff (x, x^{ba^{-1}}) \in E(V) \iff ba^{-1} \in X$.
+
+We claim $X = G_x X G_x$. The forward inclusion is clear by taking $1_G \in G_x$. For the reverse inclusion, fix $g \in X$ and $h_1, h_2 \in G_x$. Since $x^{h_1} = x = x^{h_2}$, $g \in X$, and $g, h_1, h_2$ are automorphisms we have that 
+\begin{align*}
+(x = x^{h_1}, x^g = (x^{h_1})g) \in E \iff (x^{h_2}, x^{h_1gh_2}) \in E \iff (x, x^{h_1gh_2}) \in E \iff h_1gh_2 \in X
+\end{align*}
+and thus $G_xXG_x = X$.
+
+Now consider the Cayley graph $C(G,X)$. The right cosets of $G_x$ partition the vertex set $G$, so we may express any element in the form $ga$, where $g \in G_x$ and $a \in H$ is a coset representative.  
+
+Two vertices, which we can write in this form as $ga, hb \in G$, are adjacent in the graph if and only if 
+\begin{align*}
+(ga)^{-1}hb \in X \iff a^{-1}g^{-1}hb \in X
+\end{align*}
+But since $g$ and $h^{-1}$ fix $x$, this occurs if and only if $a^{-1}b \in X$. 
+
+In other words, the adjacency of two vertices depends only on which coset of $G_x$ they belong to, so each set of vertices encompassing a coset of $G_x$ is either complete or anticomplete to another such set.
+
+Define the map $f: ga \mapsto a$ which sends each element of $G$ to it's coset representative. Since we have defined a bijection from the cosets of $G_x$ to the vertices of the original graph $V$, we can extend this map to one between the Cayley Graph $C(G,X)$ and the original vertex-transitive graph $V$. 
+
+This map is clearly the identity when restricted to only the vertices of the form $1_Ga$, and it also preserves adjacencies, as if two elements $ga$, $hb$ are adjacent in the Cayley Graph, it follows that $a^{-1}b \in X$. and therefore $x^a$ and $x^b$ are adjacent in the original vertex transitive graph, and thus we have $(f(ga), f(hb)) \in E(V) $ in the original vertex transitive graph. Thus the map $f$ is a graph retraction $C(G,X) \to V$, and we are done.
+\end{proof}
+
+Interested readers may refer to Appendix C for a demonstration of how this proof can be used constructively to find a Cayley graph that retracts onto the aforementioned Petersen graph. We conclude this section, by showing that on a prime number of vertices, the sets of vertex-transitive graphs and Cayley Graphs coincide completely.
+
+\begin{lemma}
+If a vertex-transitive graph is on a prime number of vertices, it is a Cayley Graph.
+\end{lemma}
+
+\begin{proof}
+Assume $(V,E)$ is such a graph with some prime $p$ vertices. By vertex-transitivity, the orbit of any vertex $v$ under any element in $Aut(G)$ is the whole vertex set, so by the Orbit-Stabiliser theorem, we have $|Aut(G)| = |G_v|p$, which implies $p \mid |Aut(G)|$. Then, by Cauchy's Theorem, there exists some element $g \in Aut(G)$ of order $p$, which can only be a p-cycle $g = (v_1, v_2, \ldots v_p) \in Sym(p)$ on the vertices of the graph. By lemma 3.8, it is sufficient to show the permutation group $\langle g \rangle\cong \mathbb{Z}_p$ acts regularly on the graph.
+
+Since by repeatedly applying the p-cycle $g$, we can map any two vertices $v_i, v_j$ to each other, the permutation group generated by $g$ acts transitively on the graph. By Lagrange's Theorem, all elements other than the identity in this subgroup also have order $p$, so must also be p-cycles. Applying a $p$-cycle to a set of size $p$ cannot fix any points, so the action of this subgroup on the graph is also semiregular, and hence regular.
+\end{proof}
+
+In fact, Marušič [17], whose work will appear again in the next section of this dissertation, showed further that all vertex-transitive graphs of order $p^2$ and $p^3$ are also Cayley graphs. Furthermore, this paper provides a construction for a non-Cayley vertex-transitive graph of order $p^k$ for each $k \geq 4$.

@@ -1,0 +1,463 @@
+\clearpage
+\section{Hamiltonicity of Cayley Graphs}
+A number of conjectures have been made over the years on the Hamiltonicity of Cayley Graphs, including of course Lovasz's often misreported conjecture on vertex-transitive graphs as mentioned in the introduction. Another notable conjecture made by Parsons among others is that there is a Hamiltonian cycle in every Cayley graph (but not digraph, as examples at the end of this section will show). Decades of research, most actively in the 1980s, have shown this prediction to be true in a range of cases, but the literature is still far from a decisive proof. We will now give an exposition on a selection of the key results that have been shown, with a view to later generalising and extending some of these ideas to spanning trees in the next chapter. 
+
+In 4.1 we will cover abelian Cayley graphs, followed by $p$-groups in 4.2. Then we will show that almost all Cayley graphs are Hamiltonian in 4.3, before concluding the section with some examples of Cayley digraphs which are not Hamiltonian in 4.4. But first, we introduce some notation which allows us to represent paths and cycles in the graph as a sequence of edges or generators. 
+
+\begin{definition}
+A sequence $S$ on a group $G$ is an ordered tuple of group elements:
+\begin{align*}
+S = (x_1, x_2, \ldots, x_n)
+\end{align*}
+of length $|S| = n$, or the empty sequence $\varepsilon$. We also define the partial products
+\begin{align*}
+\pi_r(S) =  \prod_{i=1}^{r} x_i.
+\end{align*}
+We will also write $\pi(S)$ for the full product $\pi_n(S)$.
+
+Additionally for two sequences $S = (x_1, x_2, \ldots, x_n)$, $T = (y_1, y_2, \ldots, y_m)$ on $G$. The product $ST$ is the concatenation
+\begin{align*}
+ST = (x_1, \ldots, x_n, y_1, \ldots, y_m),
+\end{align*}
+the inverse $S^{-1}$ is 
+\begin{align*}
+S^{-1} = (x^{-1}_n, \ldots, x^{-1}_1),
+\end{align*}
+and $\overline{S}$ and $\hat{S}$ are the sequences with the last element removed and both the first and last element removed respectively.
+\begin{align*}
+\overline{S} = (x_1, \ldots, x_{n-1}), \hat{S} = (x_2, \ldots, x_{n-1})
+\end{align*}
+Finally, for two sequences $S$, $T$ of respective lengths $n$ and $m>2$, we define the interleaving product $(S,T)$ as the following:
+\begin{align*}
+(S, T) = 
+\begin{cases} 
+[t_1]\hat{S}^{-1}[t_2]\hat{S} \cdots [t_{m-2}]\hat{S}^{-1}[t_{m-1}]\hat{S}, & \text{if } m \text{ is odd}, \\
+[t_1]\hat{S}^{-1}[t_2]\hat{S} \cdots [t_{m-3}]\hat{S}^{-1}[t_{m-2}]\hat{S}, & \text{if } m \text{ is even}.
+\end{cases}
+\end{align*}
+
+\end{definition}
+
+It is usually implicit that a sequence starts from the identity element, but we will also allow a sequence $S$ which does not start from the identity to be written as $[g]\cdot S$, where $g$ is the group element at which the path begins. We will call such a sequence offset.
+
+
+\begin{definition}
+For some inverse-closed generating set $X \subset G \setminus \{1_G\}$, we will call a sequence $S = (x_1, x_2, \ldots, x_n)$ an $X$-sequence if $x_i \in X$ for all $1 \leq i \leq n$ 
+\end{definition}
+
+\begin{definition}
+A sequence $S = (x_1, \ldots, x_n)$ on $G$ is Hamiltonian if it satisfies the following three properties.
+\begin{itemize}
+\item $n = |G|$
+\item Each of the partial products $\pi_r(S)$ for $1 \leq r < n$
+are distinct group elements in $G$ not equal to the identity.
+\item $\pi(S) = 1_G$
+\end{itemize}
+We will denote the set of Hamiltonian $X$-sequences on $G$ by $\mathcal{H}(X,G)$.
+\end{definition}
+
+In the context of a Cayley Graph, each of the partial products denote a vertex, since we are starting from the identity and then repeatedly multiplying on the right by the generators $x \in X$. Their distinctness ensures that every vertex is visited exactly once, and the property that the full product evaluates to the identity ensures that the cycle ends back at $1_G$. 
+
+It is intuitive that sequences are still Hamiltonian up to offsetting. The partial and full products still satisfy the above definition and the length of the sequence is unchanged. Geometrically this is clear, as a cycle is still a cycle no matter where you choose to start and end. More interestingly, as well as changing the starting vertex, we may also change the starting edge, provided the overall order is unchanged.
+
+\begin{lemma}
+If $S = (x_1, \ldots , x_n)$ is a Hamiltonian sequence, then for any $1 \leq i \leq n$, the sequence $T = (x_i, x_{i+1}, \ldots , x_n, x_1, \ldots, x_{i-1})$ is also Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+Let $y = \pi_{i-1}(S)^{-1} = (x_1\cdots x_{i-1})^{-1}$, the inverse of the partial product of the first $i$ elements. By the Hamiltonicity of $S$, the first $n$ partial products $x_1, x_1x_2, \ldots ,x_1x_2\cdots x_{n}$ are distinct, so it then follows that the products $yx_1, yx_1x_2, \ldots ,yx_1x_2\cdots x_{n}$ are also distinct. 
+
+Since $y(x_1 \cdots x_{i-1}) = 1_G$ by how it was defined, we can reorder and rewrite these distinct products as $1_G, x_i, x_ix_{i+1} \ldots , x_i\cdots x_{n}, yx_1, yx_1x_2, \ldots yx_1\cdots yx_{i-2}$. 
+
+Because $(x_1 \cdots x_{i-1}) (x_i \cdots x_n) = 1$, we also have that $y = a_ia_{i+1} \cdots a_n$, so we may rewrite above products still containing $y$ as $x_i\cdots x_n x_1, \ldots, x_i\cdots x_nx_1\cdots x_{n-1}$. Reordering, it is clear these are the partial products of the target sequence $T$. We have thus shown that $T$ has distinct partial products, and is thus a Hamiltonian sequence.
+\end{proof}
+
+\begin{lemma}
+A Connected Cayley Graph $C(G,X)$ has a Hamiltonian cycle if and only if there is a Hamiltonian $X$-Sequence on $G$
+\end{lemma}
+
+\begin{proof}
+Assume there is a Hamiltonian $X$-sequence $S = (x_1, \ldots, x_n)$ on $G$. Then starting at the vertex corresponding to the identity, we can in sequence follow the outward edge corresponding to each $x_i$, to complete a Hamiltonian cycle. This works as after traversing $r$ edges, we are at the vertex $\pi_r(S)$ and these are distinct by the definition of a Hamiltonian sequence. After traversing the n edges, we have necessarily visited each of the $|G|$ vertices of the graph, and are back at the identity since $\pi(S) = 1_G$
+
+Conversely, if $C(G,X)$ has a Hamiltonian cycle, start traversing the cycle at the identity, and record the $X$-sequence of the generators corresponding to each successive edge $(v_i, v_{i+1})$. The three properties of a Hamiltonian sequence are clear.
+\end{proof}
+
+\subsection{Hamiltonicity of Abelian Cayley Graphs}
+
+We can now constructively show the Hamiltonicity of all connected abelian Cayley Graphs, by finding a Hamiltonian sequence in each. to do so, two results of Maru\v{s}i\v{c} [1] are adapted and extended in detail. The first of which is the following technical lemma. Assume throughout that the generating set $X$ does not contain the identity.
+
+\begin{lemma}
+Let $X$ be an inverse-closed generating set of an connected abelian group $G$ and $X' \subset X$ be non-empty. Then, if $S$ is a Hamiltonian $X'$-sequence on $\langle X'\rangle$ there exists some sequence $Q$ on $G$ such that $\overline{S}Q\in \mathcal{H}(X,G)$; in other words, there is a Hamiltonian cycle in the Cayley Graph $C(G,X)$.
+\end{lemma}
+
+\begin{proof}
+We will use induction on the cardinality of $|X \setminus X'|$, the number of elements of $X$ not in $X'$. In the base case, if the set is empty, $X'$ is a full generating set and so by taking $Q$ to be the last element of $S$  we have that $S = \overline{S}Q$, is a Hamiltonian $X$-sequences on $G$.
+
+Now assume $|X \setminus X'|$ is non empty, and choose some $g \in X \setminus X'$ within. Set $H = \langle X \setminus \{g\} \rangle$, the group generated by every generator except $g$. We can invoke the inductive assumption, since $|(X \setminus \{g\}) \setminus X'| <  |X \setminus X'|$, and thus conclude there exists some sequence $R$ on $H$ such that $\overline{S}R$ is a Hamiltonian $X\setminus \{g\}$-sequence on $H$.
+
+Let $j$ be the minimal positive integer such that $g^j \in H$. Note that such a j exists since in the worst case $g^{|g|} = 1_G \in H$. Let $W = \overline{S}R$.
+
+Because $G$ is abelian and we can express all elements as generator products, $G$ can be partitioned into cosets of the form $g^iH$, and we also have $g^jH = H$. The idea is to construct a Hamilton cycle that moves through these cosets successively using an isomorphic subgraph in each one. There are two cases based on the parity of $j$.
+
+If $j$ is odd, define
+\begin{align*}
+	Q = \overline{R}(W, (g)^j)(l_W)(g^{-1})^{j-1}
+\end{align*}
+
+If instead $j$ is even, define 
+\begin{align*}
+Q = \overline{R}(W, (g)^j)(g)(\overline{W})^{-1}(g^{-1})^{j-1}
+\end{align*}
+
+A brief explanation of why this works: The first part of the sequence $\overline{S}Q$ is $\overline{S} \overline{R}$ which is a Hamiltonian path on $H$ (the Hamiltonian sequence on $H$ from earlier in the proof without the final edge). Next the interleaving product $(W, (g)^j)$ consists of a shift into the next coset $gH$, then the same identical Hamiltonian $H$-path in reverse within the new coset, then a shift into the next coset $g^2H$ and the Hamiltonian $H$-path flipped again to the original direction. This happens in each of the $j$ cosets, until we have traversed all of them. Finally, we backtrack to the identity vertex by repeatedly applying $g^{-1}$. Differences in the odd and even case are due to the interleaving product finishing on different ends of the $H$-Hamiltonian path.
+
+We have thus constructed the necessary Hamiltonian $X$-sequence in $G$, and so are done.
+\end{proof}
+
+\begin{theorem}
+Every Connected Cayley Graph on an Abelian Group of order at least three is Hamiltonian
+\end{theorem}
+
+\begin{proof}
+Let $C(G,X)$ Be a connected Cayley graph on some Abelian Group $G$. By lemma 3.4, since the graph is connected, $X$ generates $G$. By lemma 4.5, it is sufficient to find a Hamiltonian $X$-sequence on $G$. 
+
+If $X$ contains an element $x$ of order $|x| \geq 3$, then let $X' = \{x\}$ and $S = (x)^n$. The sequence $S$ is Hamiltonian on $\langle X' \rangle = \langle x \rangle$, So by the previous result, we can find some $Q$, such that $\overline{S}Q$ is a Hamiltonian $X$-sequence on $G$.
+
+If not, then $X$ contains at least two distinct elements $y, z$ of order $2$, since $|G| \geq 3$. Let $X'=\{y,z\}$ and $S = (y, z)^2$. This sequence is also Hamiltonian. To see this, note that $yz$ is also an involution and that $yzy = z$, so the subgroup $\langle X' \rangle$ is isomorphic to a Klein four group $\mathbb{Z}_2 \times \mathbb{Z}_2$. Again, by the previous result, we can find $Q$ such that $\overline{S}Q$ is a Hamiltonian $X$-sequence on $G$. Thus there is a Hamiltonian cycle in every connected Cayley Graph on an Abelian group of order at least three.
+\end{proof}
+
+Keating and Witte [19] have shown further that for any group $G$ such that the commutator group $[G,G]$ is cyclic, every Cayley graph on $G$ is Hamiltonian.
+
+\subsection{Hamiltonicity of p-groups}
+
+Another important result proven by Witte [6] is that any connected Cayley digraph on a group of order $p^a$ for some prime $p$ and positive integer $a$ (henceforth referred to as a p-group) contains a Hamiltonian cycle. We provide a thorough exposition of this paper, first introducing Rankin's [8] crucial idea of an arc-forcing subgroup, and then developing some group theoretic results to then be used in the proof of the main result.
+
+\begin{definition}
+For a subgroup $H \leq G$ and a Cayley digraph $C(G,X)$, the quotient digraph $H \setminus C(G,X)$, is obtained by retracting each vertex of $G$ contained within each right coset in $G \setminus H = \{Hg: g \in G\}$ onto a single representative within. The edges are defined by the coset adjacencies $(Hg, Hgx)$ for $x \in X$.
+\end{definition}
+
+Such a graph is not necessarily a Cayley Graph, but it is when $H$ is normal in $G$ and $X$ is a generating set. In this case, letting $X' = \{Hx : x \in X \}$, we have that $\langle X' \rangle = G/H$ and that $C(G/H, X') \cong H \setminus C(G,X)$. If the subgroup is not normal however, the adjacencies are not necessarily symmetric between all the cosets, so the quotient graph may not be vertex transitive, and thus not a Cayley graph.
+
+\begin{lemma}
+(Factor Group Lemma) Assume $X \subset G$ generates $G$, $N \triangleleft G$, and let $X' = \{Nx \in G/N : x \in X\}$. If there is a Hamiltonian cycle (sequence) $T = (Na_1, \ldots, Na_n)$ for $a_i \in X$ such that $\langle a_1\ldots a_n \rangle = N$ in $C(G/N,\bar{X})$, then there is a Hamiltonian cycle in $C(G,X)$.
+\end{lemma}
+
+\begin{proof}
+We show that the sequence given by $S = |N| * T$ is Hamiltonian in $G$. By assumption, since $(Na_1, \ldots Na_n)$ is Hamiltonian on $G/N$, each subsequent traversal $(a_1, \ldots ,a_n)$ visits each of the cosets $Nx \in G/N$ exactly once. It remains to show that for each $a_i$, the cycle visits a different vertex in the coset $Na_i$ on each subsequent traversal, and verify that the full product $\pi(|N| * S) = 1_G$
+
+Assume we visit the same vertex in the coset $Na_1\cdots a_n$ twice, once after $j$ and $k$ repetitions of $T$. We then have that
+\begin{align*}
+(a_1\cdots a_n)^j (a_1 \cdots a_i) = (a_1\cdots a_n)^k (a_1 \cdots a_i)
+\iff (a_1\cdots a_n)^j = (a_1\cdots a_n)^k.
+\end{align*}
+But by assumption, $(a_1\cdots a_n)$ generates $N$, so it must have order $|N|$, and since $j,k < |N|$, this implies $j=k$. Thus each vertex in each coset is visited at most once, and since we visit each coset $|N|$ times, which is the number of elements in each coset, we must visit every vertex exactly once. Finally, $\pi(S) = (a_1\cdots a_n)^{|N|} = 1_G$ by assumption, so the sequence is Hamiltonian in $G$.
+\end{proof}
+
+Rankin first introduced the following group-theoretic idea of an arc forcing subgroup in his 1948 paper [8], which he then developed further in 1966 [20]. Nonetheless, it took decades for algebraic graph theorists to realise the utility of its application to the context of Cayley graphs. 
+
+\begin{definition}
+Let $H$ be a spanning subgraph of a Cayley digraph $C(G, \{a,b\})$ with a generator set of size two. A vertex $v$ is said to "travel" by $a$ in $H$ if the arc $(v, va)$ is contained in the subgraph $H$, and the arc $(v,vb)$ is not.
+
+A set of vertices $V$ is said to travel by $a$ in $H$, if each $v \in V$ travels by $a$ in $H$.
+
+The arc-forcing subgroup for $C(G,{a,b})$ is $\langle a^{-1}b \rangle$
+\end{definition}
+
+Rankin's key discovery, was that if there was a Hamiltonian cycle in $C(G,\{a,b\})$, then each right coset of the arc-forcing subgroup either travels by $a$ or travels by $b$. Furthermore, if conversely we have a connected spanning subgraph $H$ where each coset of the arc-forcing subgroup either travels by $a$ or travels by $b$, then each component of the spanning subgraph $H$ is a circuit. To see this, note that there is exactly one inward and one outward arc from each vertex in $H$ (either $a$ or $b$), so these must form closed cycles. We then deduce that if the subgraph $H$ is connected, it must be itself a Hamiltonian cycle of the graph. The idea of an arc-forcing subgroup can be generalised to groups which are generated by more than two edges as follows.
+
+\begin{definition}
+For a general Cayley digraph $C(G,X)$, we define the arc-forcing subgroup as
+\begin{align*}
+\langle a^{-1}b: a,b \in X \rangle
+\end{align*}
+\end{definition}
+
+This can be equivalently expressed as the subgroup $\langle X^{-1}X \rangle$. Alternatively given some fixed $a \in X$, due to the fact that for any that the equality $x^{-1}y = x^{-1}aa^{-1}y = (a^{-1}x)^{-1}(a^{-1}y)$ holds for any $x, y \in X$, we also have that $\langle X^{-1}X \rangle = \langle a^{-1}X \rangle$. We now establish some properties of the arc-forcing subgroup, with a view to later using it to form a Hamiltonian cycle.
+
+\begin{definition}
+Let $H$ be a subgroup of some group $G$. The normal closure $H^G$ of $H$ in $G$ is the smallest normal subgroup of $G$ containing $H$ (possibly $H$ itself).
+\end{definition}
+
+We now prove a series of results using these ideas.
+
+\begin{lemma} 
+Let $G$ is a finite group generated by $X$, and let $H = \langle X^{-1}X \rangle$. Then the quotient group $G/H^G$ is cyclic.
+\end{lemma}
+
+\begin{proof}
+Fix some generator $x \in X$, we will show that $x$ generates the quotient group. We may rewrite $\langle X\rangle$ as $\langle x, x^{-1}X \rangle$. This trick allows us to generate each of the generators $y \in X$ by taking the product $xx^{-1}y = y$, and does not contain any extra elements as $x^{-1} \in \langle X \rangle$. But then the arc-forcing subgroup $H$ can be written as $x^{-1}X$, so we have overall that
+\begin{align*}
+G = \langle X \rangle = \langle x, x^{-1}X\rangle = \langle  x, H\rangle
+\end{align*}
+But then since $H \leq H^G$, we have that $\langle x, H\rangle \leq \langle x, H^G\rangle$. Consequently, all elements in $G$ can be written as some product including only $x$ and elements in $H^G$ (since $H \leq H^G$). By the normality of $H^G$, we have that the left and right cosets are equal, so by using $xH^G = H^Gx$, we can rewrite all of the elements of $G/H$ in the form $H^Gx^i$, demonstrating that $ G/H^G = \langle H^Gx\rangle$ as required.
+\end{proof}
+
+We will also require a result of Holsztyński and Strube [21] in this subsection.
+
+\begin{lemma}
+Connected Cayley digraphs on cyclic groups $G$ of prime power order $p^a$ are Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+As $G$ is cyclic, we have that $G \cong \mathbb{Z}_n$ for $n = p^a$. For connected $C(G,X)$, the generating set $X$ must contain some element $x$ of order $p^a$. If not, all the elements in $X$ are additively some multiple of $p$ in $\mathbb{Z}_n$, and thus products of them will also be. Therefore no elements which are not congruent to $0$ modulo p can be generated, contradicting the hypothesis that $X$ generates $G$. Thus there must be some element $x$ of order $p^a$ which generates the whole group, and we thus obtain a Hamiltonian cycle by travelling in the $x$ direction $n$ times.
+\end{proof}
+
+\begin{lemma}
+If $H$ is a proper subgroup of a $p$-group $G$, then the normal closure $H^G$ is also a proper subgroup. 
+\end{lemma}
+
+\begin{proof}
+Since all $p$-groups are nilpotent, and one characterisation of nilpotent groups is that that all maximal subgroups of $G$ are normal [10], we can deduce that $H$ is contained in some maximal and normal subgroup $N$ such that $H \triangleleft N < G$. Then since $H^G$ is the smallest normal subgroup containing $H$, it must have order at most $|N|$ and is therefore also proper.
+\end{proof}
+
+The following result requires us to define a minimal generating set, which we will also use repeatedly in the next section on spanning trees.
+
+\begin{definition}
+We will call a set $X$ a minimal generating set for a group $G$ if
+\begin{itemize}
+\item $\langle X \rangle = G$
+\item For any $x \in X$, $\langle X \setminus x \rangle < G$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}
+Let $G$ be a finite $p$-group generated by some minimal generating set $X$. Then the arc-forcing subgroup $H = \langle X^{-1}X \rangle$ is a proper subgroup of $G$, and by the previous result, so is its normal closure $H^G$
+\end{lemma}
+
+\begin{proof}
+Assume for a contradiction that $H = G$ and fix some $x \in X$. By an earlier remark, we have $H = \langle x^{-1}X \rangle$. Note that the set $x^{-1}X$ contains $x^{-1}x = 1_G$, which does not generate anything on top of the other elements in to the set. By our assumption $x^{-1}X$ is a generating set of $G$, so we can remove the identity and obtain a smaller generating set contradicting the minimality of $X$. Thus $H < G$ is proper and therefore so is $H^G$ by the previous lemma.
+\end{proof}
+
+\begin{lemma}
+Let $G$ be a finite group generated by $X$, and let $H = \langle X^{-1}X \rangle$ be the arc-forcing subgroup. If $(x_1, x_2, \ldots , x_n)$ is a Hamiltonian Circuit in the quotient digraph $K \setminus C(G,X)$ for some $K \leq G$ containing $vHv^{-1}$, then $vHv^{-1} \leq \langle vx_1x_2 \cdots x_{n-1}Xv^{-1} \rangle \leq K$.
+\end{lemma}
+
+\begin{proof}
+We first claim that $\langle vx_1x_2 \cdots x_{n-1}Xv^{-1} \rangle = \langle vx_1x_2\cdots x_nv^{-1}, vx^{-1}_nXv^{-1} \rangle$. For the first equality, the reverse inclusion holds because 
+\begin{align*}
+(vx_1\cdots x_nv^{-1})(vx_n^{-1}Xv^{-1}) = vx_1\cdots x_{n-1}(x_nv^{-1}vx_n^{-1})Xv^{-1} = vx_1\cdots x_{n-1}Xv^{-1}.
+\end{align*}
+so we can recover the first generating set from the second. Conversely, to obtain the second from the first, we must show we can produce both of the two components we are generating with. Since $x_n \in X$, the first of these is obvious, and for the second, we have that
+\begin{align*}
+(vx_1\cdots x_nv^{-1})^{-1}(vx_1\cdots x_{n-1}Xv^{-1}) = vx_n^{-1}(x_{n-1}^{-1}\cdots x_1^{-1}v^{-1})(vx_1\cdots x_{n-1})Xv^{-1} = vx_n^{-1}Xv^{-1}
+\end{align*}
+proving the claim. Next, since $x_n \in X$, $H = \langle X^{-1}X \rangle = \langle x^{-1}_nX \rangle$, so we have further that 
+\begin{align*}
+\langle vx_1x_2 \cdots x_{n-1}Xv^{-1} \rangle = \langle vx_1x_2\cdots x_nv^{-1}, vHv^{-1} \rangle .
+\end{align*}
+
+Clearly a group generated from $vHv^{-1}$ contains it, so the first subgroup inclusion of the lemma is clear. For the second, because of the fact the cycle $x_1, \ldots , x_n$ is Hamiltonian in the quotient digraph $K \setminus C(G,X)$, we have that $Kvx_1 \cdots x_nv^{-1} = K$, so $vx_1 \cdots x_nv^{-1} \in K$. Additionally, $vHv^{-1} \subset K$ by assumption. Thus the subgroup is generated exclusively by objects contained within $K$, and thus is itself contained within $K$. 
+\end{proof}
+
+The following two results, particularly the second, have proofs which are overly technical, so the author has chosen to state them without proof for brevity. 
+
+\begin{lemma}
+Let $G$ be a finite $p$-group containing some subgroup $H$. Then there exists a subnormal series $ \{1_G\} = H_0 \triangleleft H_1 \triangleleft \cdots \triangleleft H_n = H^G$ such that the quotients $H_k/H_{k-1}$ are each generated by $vHv^{-1}$ for some $v \in G$.
+\end{lemma}
+
+
+\begin{lemma}
+Let $G$ be a finite group generated by $X$, and let $H,K$ be two subgroups of $G$ such that $K \triangleleft H$. If there is a Hamiltonian cycle $[Hv] \cdot (x_1, \ldots , x_n)$ in the Cayley digraph $H \setminus C(G,X)$ such that $vx_1 \cdots x_{n-1}Xv^{-1}$ is a generating set for the quotient group $H/K$ and for some $y_1, \ldots , y_m \in X$
+\begin{align*}
+[K] \cdot (vx_1\cdots x_{n-1}y_1v^{-1}, \ldots , vx_1\cdots x_{n-1}y_mv^{-1})
+\end{align*}
+is a Hamiltonian sequence in $C(H/K, vx_1 \cdots x_{n-1}Xv^{-1})$, then 
+\begin{align*}
+[Kv] \cdot (x_1, \ldots ,x_{n-1}, y_1)(x_1, \ldots ,x_{n-1}, y_2)\cdots (x_1, \ldots ,x_{n-1}, y_m)
+\end{align*}
+is a Hamiltonian sequence in the Cayley Digraph $K \setminus C(G,X)$
+\end{lemma} 
+
+All of the above results now come together to prove the main result of the subsection.
+
+\begin{theorem}
+Let $G$ be a finite $p$-group generated by $X$. Then $C(G,X)$ is Hamiltonian.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be a group of order $p^a$ and assume without loss of generality that $X$ is a minimal generating set, as if not we can apply the same argument to some proper subset of $X$ that is. Set $H = \langle X^{-1}X \rangle$ as usual. By Lemma 4.19 we can find a subnormal series 
+\begin{align*}
+\{1_G\} = H_0 \triangleleft H_1 \triangleleft \cdots \triangleleft H_n = H^G
+\end{align*}
+such that each factor group $H_k/H_{k-1}$ is generated by $v^{-1}Hv$ for some $v \in G$.
+
+Note that the quotient digraph $H_0 \setminus C(G,X)$ is in fact the Cayley digraph $C(G,X)$, since $G/H_0 \cong G/\{1_G\} \cong G$. Therefore a reverse induction argument on the Hamiltonicity of $H_k \setminus C(G,X)$ is a sufficient proof of the Hamiltonicity of the Cayley digraph $C(G,X)$.
+
+For our base case, take $H_n = H^G$. As established at the start of this subsection, the quotient group $G/H^G$ is cyclic and by Lagrange's theorem is of some order $p^b$ for some $b < a$, and thus by lemma 4.14 we can find a Hamiltonian cycle within the Cayley graph $C(G/H^G, \overline{X})$. This graph is (as justified in an earlier remark by the normality of $H^G$ in $G$) isomorphic to the quotient digraph $H^G \setminus C(G,X)$.
+
+The inductive step is more involved. We set out to show that if there is some Hamiltonian cycle in the quotient digraph $H_k \setminus C(G,X)$, then there is also one in $H_{k-1} \setminus C(G,X)$. By assumption, we can find some Hamiltonian cycle $(x_1, \ldots, x_m)$ in $H_k \setminus C(G,X)$, which starts at $H_kv$ where $v$ is the element which generates the factor group according to $H_k/H_{k-1} = vHv^{-1}$.
+
+Using lemma 4.18, we have that $vx_1\cdots x_{n-1}Xv^{-1}$ also generates $H_k/H_{k-1}$. Furthermore, using lemma 4.17, since $X$ is by assumption minimal, $H^G$ is proper in $G$, and thus the order of the quotient group $|H_k/H_{k-1}| \leq |H^G/H_{k-1}| = |H^G|/|H_{k-1}| < |G|/|H_{k-1}| \leq |G|$. So since $H_k/H_{k-1}$ is a smaller $p$-group, inductively there is some Hamiltonian cycle of the form
+\begin{align*}
+[H_{k-1}] \cdot (vx_1\cdots vx_{n-1}a_1v^{-1}, \ldots , vx_1\cdots vx_{n-1}a_mv^{-1})
+\end{align*}
+in the Cayley graph on the quotient group $C(H_k/H_{k-1}, vx_1\cdots x_{n-1}Xv^{-1})$. This is the required set up for the skewed generators argument laid out in lemma 4.20. We can therefore conclude that 
+\begin{align*}
+[H_{k-1}v] \cdot (x_1, \ldots ,x_{n-1}, a_1)(x_1, \ldots ,x_{n-1}, a_2)\cdots (x_1, \ldots ,x_{n-1}, a_m)
+\end{align*}
+is a Hamiltonian cycle in the quotient digraph $H_{k-1} \setminus C(G,X)$, and so we have shown the inductive step and hence the result.
+\end{proof}
+
+\subsection{Almost All Graphs are Hamiltonian}
+
+Now, we take a brief detour from algebra, as a probabilistic approach adapted from [3], shows that almost all Cayley graphs have a Hamiltonian cycle. First, let us consider the number of labelled Cayley graphs on a group $G$ of order $n$.
+
+\begin{lemma}
+If $G$ is a group of order $n$ and has $m$ elements of order 2, then there are exactly
+\begin{align*}
+2^{\frac{n+m-1}{2}}
+\end{align*}
+labelled Cayley graphs of $G$
+\end{lemma}
+
+\begin{proof}
+Let $V_0$ be the set of elements of order $2$, Then for any element $g$ of order $>2$ we have $g \neq g^{-1}$. So we can partition the set of elements in $G \setminus (\{1_G\} \cup V_0)$ into $V_1^{+} \cup V_1^{-}$. It follows that $|V_1^{+}| = |V_1^{-}| = \frac{n-m-1}{2}$. 
+
+To obtain an inverse closed subset of $G$, we pick elements of order two from $V_0$, and then some elements from $V_1^{+}$, where we must also take the corresponding inverses from $V_1^{-}$. Thus we may choose arbitrarily from a pool of $m + \frac{n-m-1}{2} = \frac{n+m-1}{2}$ elements, and so there are $2^{\frac{n+m-1}{2}}$ Cayley graphs.
+\end{proof}
+
+We can in fact view the space of Cayley graphs on a group $G$ as a discrete probability space $(\Omega, \mathcal{F}, \mathbb{P})$. We take $\Omega$ as the set of $2^{\frac{n+m-1}{2}}$ Cayley graphs, the power set $\mathcal{P}(\Omega)$ as the sigma-algebra $\mathcal{F}$, and use the uniform probability measure, which assigns a probability $2^{-\frac{n+m-1}{2}}$ to each graph. It is now important to think about bounding the number of generating sets and subgroups in a given group of order $n$. 
+
+
+\begin{lemma}
+Every group of order $n$ can be generated by at most $log_2(n)$ elements
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a group of order $n$ and let $X$ be a minimal generating set of $G$. We now show $k = |X| \leq log_2(n)$. Order the elements of $X$ from $x_1, \ldots ,x_k$ in some way. For a non-empty subset $A \subset X$, define $g_A$ as the product of all $x_i \in A$ in the relative order we just assigned. We claim for any subsets $A, B \subset X$ such that $A \neq B$, that $g_A \neq g_B$. Since the sets are unequal, there must be some $x \in A \setminus B$, or $x \in B \setminus A$, which is then contained in one of the products $g_B, g_A$. Therefore if $g_A = g_B$, we could use group multiplication to isolate this element $x$ on one side in terms of the other generating elements. But if so, $X \setminus x$ is a generating set, contradicting the minimality of $X$. Thus each $g_A$ is unique, so there are at least $2^k$ elements in $G$ for each possible subset of $X$. Thus $2^k \leq n$, and by taking the logarithm of base $2$ on both sides, we deduce that $k \leq log_2(n)$ as required.  
+\end{proof}
+
+\begin{lemma}
+There are at most $n^{log_2(k)}$ subgroups of order k in any group of order $n$.
+\end{lemma}
+
+\begin{proof}
+By the previous lemma, a subgroup of order k can be minimally generated by at most $log_2(k)$ elements, therefore the number of subgroups of order k is upper bounded by the number of ways to pick $log_2(k)$ elements of the group without replacement, which is less than the number of ways of picking this many elements of the group with replacement, so we deduce the amount of possible subgroups is
+\[
+\leq \binom{n}{\lfloor \log_2(k) \rfloor} \leq n^{\lfloor \log_2(k) \rfloor} \leq n^{\log_2(k)}.
+\]
+\end{proof}
+
+We are now in a position to show the following:
+
+\begin{theorem}
+Almost all Cayley Graphs are connected
+\end{theorem} 
+
+\begin{proof}
+By lemma 3.4, a Cayley graph is connected if and only if the chosen subset generates the entire group, so it is not connected if and only if the chosen subset does not generate $G$, or equivalently, is contained within a proper subgroup of $G$. We assess the number of inverse-closed subsets that are contained in proper subgroups of $G$, and therefore must consider the number of subgroups of a given order.
+
+Letting $G$ be a group of order $n$, with $m$ elements of order 2, for a given $k$, the number of inverse-closed subsets of $G$ contained within a subgroup of order $k$ is bounded by the number of subgroups of order $k$, multiplied by the number of inverse-closed subsets of a subgroup of order $k$. We have bounded both of these in lemmas 4.22 and 4.24, so we have the bound
+\begin{align*}
+n^{\log_2(k)}2^{\frac{k+m-1}{2}}
+\end{align*}
+By summing the above over all the $k < n$ that divide $n$, we can bound the total number of proper subgroups by summing over the maximum possible number of proper subgroups of each possible order $k$, and therefore bound the number of disconnected Cayley graphs on $G$ as follows.
+\begin{align*}
+\sum_{\{k: 1 \leq k < n, k \mid n\}} n^{\log_2(k)}2^{\frac{k+m-1}{2}} \leq n^{\log_2(\frac{n}{2})} \sum_{\{k: 1 \leq k < n, k \mid n\}} 2^{\frac{k+m-1}{2}} \leq n^{\log_2(n)} 2^{\frac{n+2m-2}{4}}
+\end{align*}
+where we use $k \leq \frac{n}{2}$ twice in the two inequalities. Let $C_n$ be the event that a given Cayley Graph is connected, and $\bar{C_n}$ be the complementary event that a given Cayley Graph is disconnected. We wish to show that $\lim_{n \to \infty} \mathbb{P}(C_n) = 1$, or equivalently that $\lim_{n \to \infty} \mathbb{P}(\bar{C_n}) = 0$. To show the latter, we then have by our previous work that
+\begin{align*}
+\lim_{n \to \infty} \mathbb{P}(\bar{C_n}) \leq \frac{n^{\log_2(n)} 2^{\frac{n+2m-2}{4}}}{2^{\frac{n+m-1}{2}}} = \frac{n^{\log_2(n)}}{2^{\frac{n}{4}}}
+\end{align*}
+It is sufficient to show the right hand side decays to zero, to see this, we use logarithms to rewrite both the numerator and denominator as exponents with base $e$. We will use $\log$ to denote the natural logarithm in the following.
+
+By the change of base formula, we have that $\log_2(n) = \frac{\log(n)}{\log(2)}$, thus we can rewrite the numerator $n^{\log_2(n)} = e^{\log(n)\cdot \frac{\log(n)}{\log(2)}} = e^{\frac{(\log(n))^2}{\log(2)}}$. Similarly, we can rewrite the denominator, $2^{\frac{n}{4}} = e^{\frac{n \log(2)}{4}}$. Overall we observe that the term is equal to $e^{\frac{(\log(n))^2}{\log(2)} - \frac{n\log(2)}{4}}$. Since $n \gg (\log(n))^2$ for large $n$, the exponent tends to negative infinity asymptotically, and thus to $e^{-\infty} = 0$. Therefore the proportion of disconnected Cayley graphs vanishes to zero, and so almost all Cayley graphs are connected.
+\end{proof}
+
+For the main result of this section, we require the use of two further technical lemmas, which for brevity, we will use without proof. The first result details three useful combinatorial equalities proven in [3], while the second result is a slightly weakened version of a general group theoretic result proven by Laffey [7].
+
+\begin{lemma}
+For any natural numbers $n, n_1, n_2$ with $0 \leq k \leq n$, $0 \leq k_1 \leq n_1$, $0 \leq k_2 \leq n_2$, we have the following three inequalities:
+\begin{enumerate}
+\item $\binom{n}{k} \leq 2^n$
+\item $\binom{n_1}{k_1} \binom{n_2}{k_2} \leq \binom{n_1+n_2}{k_1+k_2}$
+\item For sufficiently large $n$ and $\alpha = 3^{\frac{1}{3}}\left(\frac{3}{2}\right)^{\frac{2}{3}}$, we have $\binom{n}{\lfloor \frac{n}{3} \rfloor} \leq n\alpha^n$
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}
+Let $G$ be a finite group, and $p$ a prime number dividing the order of $G$. If $G$ is not a p-group, then the number of elements of order $p$ is less than or equal to $\frac{p}{p+1}|G|$
+\end{lemma}
+
+\begin{theorem}
+Almost all Cayley Graphs are Hamiltonian
+\end{theorem}
+
+\begin{proof}
+The overall goal of the proof is to show that the proportion of graphs which are non-Hamiltonian vanishes to zero as the size $n$ of a group increases asymptotically.
+
+As before, let $G$ be a group of order $n$ with $m$ elements of order 2. We have showed previously that all connected Cayley graphs on p-groups are Hamiltonian, so we may assume $G$ is not a p-group (specifically, that it is not a 2-group). Thus by lemma 4.28, $G$ has at most $\frac{2n}{3}$ elements of order 2. Let $V_0 \subset G$ be the set of elements of order 2, and partition the remaining elements into $V_1^{+}$ and $V_1^{-}$ as in the proof of Lemma 4.22. We have $|V_1^{+}| = \frac{n-m-1}{2}$. The vertex degree of each vertex in a given Cayley graph $C(G,X)$ is then $k = |X \cap V_0| + 2|X \cap V_1^{+}|$. It follows that the number of Cayley Graphs with vertex degree k is bounded by the number ways to pick subsets of sizes $i$ and $j$ from the set of elements of order $2$ and the set of elements of order greater than two respectively, such that $i + 2j = k$. Summing over all possible $k$, we can bound the number of Cayley graphs by
+\begin{align*}
+\sum_{i + 2j = k} \binom{m}{i} \binom{\frac{n-m-1}{2}}{j}
+\end{align*}
+We will later use probability to reduce to the case of connected non-Hamiltonian Cayley Graphs, so by a result from [28] stating that all 2-connected, k-regular graphs on at most $3k$ vertices are Hamiltonian, we only need to consider graphs with vertex degree $k < \frac{n}{3}$, and thus we may reduce to the sum.
+\begin{align*}
+\sum_{1 \leq k < \lfloor \frac{n}{3} \rfloor} 
+\sum_{\substack{i, j \\ i + 2j = k}} 
+\binom{m}{i} \binom{\frac{n-m-1}{2}}{j}
+\end{align*}
+We can bound each term of the above sum by using the second bound in lemma 4.26 with $k_1 = i, k_2 = j, n_1 = m, n_2 = \frac{n-m-1}{2}$ to bound each term by $\binom{\frac{n+m-1}{2}}{i+j}$.
+
+We will now split the sum into two parts based on whether $i \leq \frac{m-1}{3}$ or not. If it is, then $i + j = \frac{(i + 2j) + i}{2} = \frac{k+i}{2} \leq \frac{\frac{n}{3}}{2} + \frac{\frac{m-1}{3}}{2} = \frac{n-m-1}{6}$. If we also use that we are summing over at most $n^2$ elements (because $k$ is an integer between $0$ and $n$, and there are at most $n$ ways to sum two integers to make an integer less than $n$). So overall we can bound this part of the sum as follows, where we also use the third combinatorial bound in lemma 4.26, with $\alpha$ as in the lemma.
+
+\begin{align*}
+n^2 \binom{\frac{n+m-1}{2}}{\lfloor \frac{n+m-1}{6} \rfloor} \leq n^2 \left(\frac{n+m-1}{2}\right)\alpha^{\frac{n+m-1}{2}} \leq n^3 \alpha^{\frac{n+m-1}{2}}
+\end{align*}
+
+where in the last inequality we use that $\frac{n+m-1}{2} \leq n$. 
+
+Similarly, if instead we have $i > \frac{m-1}{3}$, then $j = \frac{(i + 2j) - i}{2} = \frac{k-i}{2} \leq \frac{\frac{n}{3}}{2} - \frac{\frac{m-1}{3}}{2} = \frac{n-m+1}{6}$. With this bound on $j$ we deduce $\binom{\frac{n-m-1}{2}}{j} \leq \binom{\frac{n-m-1}{2}}{\lfloor \frac{n-m-1}{6} \rfloor}$. There are also at most $n^2$ terms, and using the same combinatorial bound, we deduce that this part of the sum is at most
+\begin{align*}
+n^2 2^m \binom{\frac{n-m+1}{2}}{\lfloor \frac{n-m+1}{6} \rfloor} \leq n^2 2^m \left(\frac{n-m+1}{2}\right)\alpha^{\frac{n-m+1}{2}} \leq n^3 2^m \alpha^{\frac{n-m+1}{2}}
+\end{align*}
+Thus overall the number of non-Hamiltonian connected Cayley graphs is at most
+\begin{align*}
+n^3 \alpha^{\frac{n+m-1}{2}} + n^3 2^m \alpha^{\frac{n-m+1}{2}}
+\end{align*}
+Let $H_n$ and $\bar{H}_n$ denote the event that a Cayley Graph of a group $G$ of order $n$ is Hamiltonian and its complement, and as in the proof of theorem 4.25, let the event $C_n$ and $\bar{C}_n$ be that it is connected. By using basic rules in probability, we may bound the probability a Cayley graph on $G$ is non-Hamiltonian as follows. 
+\begin{align*}
+    \mathbb{P}(\bar{H_n}) &= \mathbb{P}((\bar{H_n} \cap C_n) \cup (\bar{H_n} \cap \bar{C_n})) \\
+    &\leq \mathbb{P}(\bar{H_n} \cap C_n) + \mathbb{P}(\bar{H_n} \cap \bar{C_n}) \\
+    &\leq \mathbb{P}(\bar{H_n} \cap C_n) + \mathbb{P}(\bar{C_n}) \\
+    &\leq \dfrac{n^3 (\alpha^{\frac{n+m-1}{2}} + 2^m \alpha^{\frac{n-m+1}{2}})}{2^{\frac{n+m-1}{2}}} + \mathbb{P}(\bar{C_n}) \\
+    &= n^3(\frac{\alpha}{2})^{\frac{n+m-1}{2}} + n^3(\frac{\alpha}{2})^{\frac{n-m+1}{2}} + \mathbb{P}(\bar{C_n})
+\end{align*}
+Where we use the probability of disjoint events and the union bound (or alternatively, the additivity and monotonicity of a measure) here to reduce to the two cases non-Hamiltonian and connected, and disconnected.
+
+It remains to show that this expression decays to zero asymptotically. By the lemma 4.25, almost all Cayley Graphs are connected, and so the last term representing disconnected graphs vanishes. Since, $\frac{a}{2} < 1$ and $\frac{2}{a} > 1$, we can rewrite the remaining two terms of the expression as
+\begin{align*}
+\dfrac{n^3}{(\frac{2}{\alpha})^{\frac{n+m-1}{2}}}, \dfrac{n^3}{(\frac{2}{\alpha})^{\frac{n-m-1}{2}}}
+\end{align*}
+respectively. Both $\frac{n+m-1}{2}$ and $\frac{n-m+1}{2}$ go to infinity for large n, as $n-m \geq n - \frac{2n}{3} = \frac{n}{3}$. Therefore, the denominators grow exponentially, while the numerators only grow polynomially, indicating that for large $n$, the denominators greatly exceeds the numerators, and thus both of two terms decay to zero. We thus deduce the proportion of Cayley Graphs which are non-Hamiltonian is asymptotically zero, and thus the result.
+\end{proof}
+
+\subsection{Non-Hamiltonian Directed Cayley Graphs}
+
+There are plenty of examples of directed Cayley graphs which may have hamiltonian paths, but do not have Hamiltonian cycles. We can generate an infinite family of such graphs by using the generating sets $\{(1,2,\ldots,n-2)(n-2,n-1,n)\}$ on the alternating groups $A_n$ of odd order. We will show this is true for $A_5$. We require the use of the following technical result.
+
+\begin{lemma}
+For a connected Cayley Graph $C(G, \{x,y\})$ such that $x$ and $y$ have $a$ and $b$ cycles respectively in their action by right multiplication on $G$. If $yx^{-1}$ has odd order, and the vertices of the Cayley graph can be partitioned into $c$ disjoint directed cycles, then either $a,b,c$ are all even, or they are all odd. In particular, we deduce that if they are all even, we cannot partition the vertices into one directed cycle, and so the graph is not Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+Assume there is some partition into $c$ directed cycles. Define a permutation $\sigma$ that sends each vertex to the vertex it is outwardly adjacent to in its directed cycle. We can partition the vertices according to whether the outward edge corresponds to group multiplication on the right by $x$ or $y$ as follows.
+\begin{align*}
+U = \{g \in G: g^{\sigma} = gx\}, V = \{g \in G: g^{\sigma} = gy\}.
+\end{align*}
+Now define another permutation $\tau$ by $g^{\tau} = g^{\sigma}x^{-1}$. Clearly $g \in U$ are fixed under this as $g^\tau = g^{\sigma}x^{-1} = gxx^{-1} = x$, and since $U$ and $V$ partition the vertex set, elements in $V$ must also map to other elements in $C$. For the elements in $g \in V$, $g^{\tau} = g^{\sigma}x^{-1} = gyx^{-1}$. Therefore, since by assumption $yx^{-1}$ has odd order, so does $\tau$. It follows that $\tau$ is an even permutation. 
+
+Because the even permutation $\tau$ is made up of the permutation $\sigma$ with $c$ cycles and then right multiplication by $x^{-1}$ with a cycles. Since we are permuting $n = |G|$ elements with $c$ cycles, the overall parity of the permutation $\sigma$ is the parity of $n+c$. A similar argument with the roles of $x$ and $y$ reversed, shows that $b+c$ is also even. 
+
+Thus we have $a+c$ and $b+c$ even in any case, meaning that if $c$ is even if and only if $a$ and $b$  are even, as required.
+\end{proof}
+
+\begin{lemma}
+The Cayley graph $C(A_5, \{(1,2,3),(3,4,5)\})$ is not Hamiltonian
+\end{lemma}
+
+\begin{proof}
+$(1,2,3)$ and $(3,4,5)$ both have an even $20$ cycles in their action on $A_5$ by right multiplication, and $(3,4,5)^{-1}(1,2,3) = (1,2,3,5,4)$ has an odd order of $5$, so by the previous lemma, the graph cannot be decomposed into an odd number of directed cycles. In particular, it does not have a directed Hamilton cycle.
+\end{proof}
+
+A similar argument generalises this to all alternating groups of odd order, and there are many similar constructions, such as the Cayley graphs $C(Sym(n), \{(1,2), (1,2, \ldots ,n)\}$ on the symmetric groups of even order for $n \geq 4$ [15].
+\clearpage

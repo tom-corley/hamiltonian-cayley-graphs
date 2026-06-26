@@ -1,0 +1,27 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+*.nav
+*.snm
+*.out
+*.fls
+*.fdb_latexmk
+*.lof
+*.lot
+*.idx
+*.ind
+*.ilg
+
+# macOS
+__MACOSX/
+.DS_Store
+
+# Warwick admin (not for public distribution)
+supervisor\ agreement.pdf
+*progress_report*
+*thesis_plan*
+README_original

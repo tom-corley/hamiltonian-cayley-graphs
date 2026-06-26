@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper,twoside]{article}
+
+% You should not change the line above.
+% Nor change any of the formating.
+
+% At a minimum, you need to edit the preamble file for your name and project
+% title. There are a lot of latex commands there you might find useful.
+\input{preamble}
+
+\begin{document}
+\pagenumbering{roman}
+\include{titlepage}
+\setcounter{page}{2}
+\include{contents}
+\onehalfspacing
+\onehalfspacing
+\raggedbottom
+
+% Now starts the main part of the report. 
+% Each section/chapter is in a separate file. Two examples are include.
+% 
+% This part (between TOC and Bibliograpy) must obey:
+% for MA4K8 must not exceed 30 pages.
+% for MA4K9 the target is approx 30 pages and must not exceed 40 pages.
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+
+I would like to express my sincere gratitude to my supervisor Agelos Georgakopoulos, for a number of insightful and encouraging conversations on possible approaches to my research, and also for pointing me towards valuable materials on Algebraic Graph Theory and Cayley Graphs.
+
+I am also deeply grateful to my personal tutor Siri Chongchitnan for his continued pastoral and academic support. 
+
+Most of all, I would also like to thank my friends and family for their help over the months I have spent researching and writing this dissertation. I would especially like to thank my parents for being there in every way possible, and my fellow maths student and flatmate Joseph, for countless spontaneous discussions on each others research throughout the year. 
+
+\clearpage
+\pagenumbering{arabic}
+\input{Introduction}
+\input{Preliminaries}
+\input{Cayley}
+\input{Hamiltonicity}
+\input{Trees}
+\input{Conclusion}
+\pagebreak
+\appendix
+\newtheorem{atheorem}{Theorem}[subsection]
+\newtheorem{alemma}[atheorem]{Lemma}
+\newtheorem{adefinition}[atheorem]{Definition}
+\section*{Appendices}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\addcontentsline{toc}{section}{Appendices}
+\input{AppendixGD}
+\input{AppendixGA}
+\input{AppendixPR}
+\input{AppendixAE}
+\input{AppendixPG}
+\section*{Bibliography}
+\addcontentsline{toc}{section}{Bibliography}
+
+\bigskip
+% These are examples of the book titles as they can be put in. 
+% You can use different labeling methods, if you prefer, 
+% e.g., just enumerating the items  as [1], [2], etc.,
+% instead of making them [ATLAS], [B], etc.
+% Or use bibtex
+
+[1] D. Marušič, Hamiltonian Circuits in Cayley Graphs, 
+\textit{Discrete Mathematics} 46 (1983), 49–54.
+
+[2] C. Godsil and G. Royle, \textit{Algebraic Graph Theory}, 
+Springer, New York, 2001.
+
+[3] M. Jixiang and H. Qiongxiang, Almost all Cayley Graphs Are Hamiltonian, 
+\textit{Acta Mathematica Sinica, New Series} 12 (1996), no. 2, 151–155.
+
+[4] D. Witte and J. A. Gallian, A survey: Hamiltonian cycles in Cayley graphs,
+Discrete Mathematics 51 (1984), no. 3, 293–304.
+
+[5] L. Lovász, Problem 11, in: \textit{Combinatorial Structures and their Applications}, University of Calgary, Calgary, Alberta, Canada, Gordon and Breach, New York, 1970.
+
+[6] D. Witte, Cayley digraphs of prime-power order are Hamiltonian,
+Journal of Combinatorial Theory, Series B 40 (1986), no. 1, 107–112.
+
+[7] T. J. Laffey, The number of solutions of \(x^p = 1\) in a finite group, 
+Mathematical Proceedings of the Cambridge Philosophical Society 80 (1976), no. 2, 229–231.
+
+[8] R. A. Rankin, A campanological problem in group theory, Proceedings of the Cambridge Philosophical Society 44 (1948), 17–25.
+
+[9] D. S. Witte, On Hamiltonian circuits in Cayley diagrams, Discrete Mathematics 38 (1982), no. 1, 99–108.
+
+[10] J.-P. Serre, \textit{Finite Groups: An Introduction}, International Press, 2016.
+
+[11] F. Harary, The automorphism group of a hypercube, \textit{Journal of Universal Computer Science} 6 (2000), no. 1, 136--138.
+
+[12] R. Frucht, Herstellung von Graphen mit vorgegebenen abstrakten Gruppen, 
+\textit{Compositio Mathematica} 6 (1938), 239--250.
+
+[13] G. Sabidussi, Graphs with given infinite group, 
+\textit{Monatshefte für Mathematik} 64 (1960), 64--67. 
+
+[14] C. Homans, On the group-theoretic properties of the automorphism groups of various graphs, 
+\textit{Mathematics}, 2016. Accessed at: \url{https://math.uchicago.edu/~may/REU2016/REUPapers/Homans.pdf}.
+
+[15] F. Ruskey, M. Jiang, and A. Weston, The Hamiltonicity of directed 
+$\sigma -\tau$ Cayley graphs (Or: A tale of backtracking), \textit{Discrete Applied Mathematics} 57 (1995), 75–83.
+
+[16] B. D. McKay and C. E. Praeger, Vertex-transitive graphs which are not Cayley graphs, I, 
+\textit{Journal of the Australian Mathematical Society, Series A: Pure Mathematics and Statistics} 56 (1994), no. 1, 53--63. 
+
+[17] D. Marušič, Vertex-transitive graphs and digraphs of order \( p^k \), 
+\textit{North-Holland Mathematics Studies} 115 (1985), 115--128.
+
+[18] B. Bollobás, \textit{Graph Theory: An Introductory Course}, 
+Springer, New York, 1979.
+
+[19] K. Keating and D. Witte, On Hamilton Cycles in Cayley Graphs in Groups with Cyclic Commutator Subgroup, \textit{North-Holland Mathematics Studies} 115 (1985), 89–102.
+
+[20] R. A. Rankin, A campanological problem in group theory II, 
+\textit{Proc. Camb. Phil. Soc.} 62 (1966), 11--15.
+
+[21] W. Holsztynski and R. F. E. Strube, Paths and circuits in finite groups, 
+\textit{Discrete Mathematics} 22 (1978), 263--272.
+
+[22] B. Alspach and C. C. Chen, Hamilton paths in Cayley graphs on generalized dihedral groups, 
+\textit{Ars Mathematica Contemporanea} 3 (2010), 37--44.
+
+[23] E. Rapaport-Strasser, Cayley color groups and Hamilton lines, 
+\textit{Scripta Mathematica} 24 (1959), 51--58.
+
+[24] S. J. Curran and J. A. Gallian, Hamiltonian cycles and paths in Cayley graphs and digraphs — A survey, 
+\textit{Discrete Mathematics} 156 (1996), no. 1–3, 1--18.
+
+[25] B. Alspach and C. Zhang, Hamilton cycles in cubic Cayley graphs on dihedral groups, 
+\textit{Ars Combinatoria} 28 (1989), 33--44.
+
+[26] B. Alspach, C. C. Chen, and M. Dean, Hamilton paths in Cayley graphs on generalized dihedral groups, 
+\textit{Ars Mathematica Contemporanea} 3 (2010), no. 1, 101--110.
+
+[27] I. Pak and R. Radoičić, Hamiltonian paths in Cayley graphs, 
+\textit{Discrete Mathematics} 309 (2009), 5501--5508.
+
+[28] B. Jackson, Hamiltonian cycles in regular 2-connected graphs, J. Combin. Theory, Set. 29, 27-46. 
+
+\end{document}

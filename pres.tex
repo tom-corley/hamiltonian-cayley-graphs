@@ -1,0 +1,244 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{tikz}
+
+\title[Hamiltonicity and Spanning Trees in Cayley Graphs]{Hamiltonicity and Spanning Trees in Cayley Graphs}
+\author{Tom Corley}
+\date{May 8, 2025}
+
+% Custom footer layout using proportions: .2 (author), .45 (title), .25 (date), .1 (slide number)
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.25ex,dp=1ex,left]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\hspace{1em}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\insertshortdate\hspace{1em}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.1\paperwidth,ht=2.25ex,dp=1ex,right]{page number in head/foot}%
+      \usebeamerfont{page number in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace{1em}
+    \end{beamercolorbox}%
+  }
+  \vskip0pt%
+}
+
+\definecolor{pageblue}{rgb}{0.1,0.2,0.9}
+\setbeamercolor{page number in head/foot}{bg=pageblue,fg=white}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item Visual representation of group structure
+    \item Highly symmetric, with lots of interesting properties
+    \item Applications in computer science, chemistry, and physics
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Definition and Examples}
+  Let $G$ be a group and $X$ a subset of $G$. The \textbf{Cayley digraph} $\text{Cay}(G, X)$ is the directed graph whose:
+  \begin{itemize}
+    \item vertices are the elements of $G$
+    \item edges are of the form $\{g, gx\}$ for $g \in G$ and $x \in X$
+  \end{itemize}
+  \vspace{1em}
+  We will call an undirected Cayley digraph a Cayley Graph. If a graph is isomorphic to some Cayley Graph $C(G,X)$ for some group $G$ and set $X \subset G$, we will call it a Cayley Graph.
+  
+  \vspace{1em}
+  Two small examples:
+  \begin{itemize}
+    \item $C(\mathbb{Z}_5, \{1,4\})$
+    \item $C(D_4, \{a,b\})$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Properties of Cayley Graphs}
+Cayley graphs are:
+  \begin{itemize}
+  	\item \textbf{Regular}: Since the degree of each vertex equals $|X|$
+  	\item \textbf{Undirected}: if and only if $X = X^{-1}$
+    \item \textbf{Connected}: if and only if $X$ generates $G$
+    \item \textbf{Complete}: if and only if $X = G \setminus \{1_G\}$
+    \end{itemize}
+But there is one more important property...
+\end{frame}
+
+\begin{frame}{Vertex Transitivity}
+  A graph is \textbf{vertex-transitive} if for any two vertices $u$ and $v$, there exists an automorphism $f$ of the graph such that $u^f = v$.
+  \begin{itemize}
+    \item Informally: all vertices "look the same" from the perspective of the graph's structure.
+  \end{itemize}
+
+  Every Cayley graph is vertex-transitive.
+  \begin{itemize}
+    \item We can see this by showing right multiplication by a given element is an automorphism on the graph.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Non-Cayley Vertex-Transitive Graphs}
+  Not all vertex-transitive graphs are Cayley graphs. The classic counterexample is the Petersen graph.
+  \begin{center}
+    \begin{tikzpicture}[scale=2, every node/.style={circle, fill=black, inner sep=1.5pt}]
+        % Outer pentagon (vertices O0 -- O4)
+        \foreach \i in {0,1,2,3,4} {
+            \node (O\i) at (90 - 72*\i:1) {};
+        }
+        
+        % Inner pentagon (vertices I0 -- I4)
+        \foreach \i in {0,1,2,3,4} {
+            \node (I\i) at (90 - 72*\i:0.5) {};
+        }
+        
+        % Outer cycle
+        \foreach \i in {0,1,2,3,4}{
+            \pgfmathtruncatemacro{\next}{mod(\i+1,5)}
+            \draw (O\i) -- (O\next);
+        }
+        
+        % Inner star (connecting vertices 2 apart)
+        \foreach \i in {0,1,2,3,4} {
+            \pgfmathtruncatemacro{\skip}{mod(\i+2,5)}
+            \draw (I\i) -- (I\skip);
+        }
+        
+        % Spokes: connect outer and inner
+        \foreach \i in {0,1,2,3,4} {
+            \draw (O\i) -- (I\i);
+        }
+    \end{tikzpicture}
+    \end{center}
+  \begin{itemize}
+    \item It is vertex-transitive: can be shown by considering subsets of $\{1,2,3,4,5\}$ of size two
+    \item It is not a Cayley graph, proof shows it cannot be a Cayley graph of either $\mathbb{Z}_{10}$ or $D_5$.
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Partial Converses}
+  While not all vertex-transitive graphs are Cayley, there are partial converses:
+  \begin{itemize}
+    \item \textbf{Retractions:} Every vertex-transitive graph is a retraction of some Cayley graph. 
+    \item \textbf{Prime orders:} Every vertex-transitive graph with a prime number of vertices is a Cayley graph.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hamiltonicity in Cayley Graphs}
+  The problem of detecting Hamiltonian paths and cycles in Cayley graphs and more widely vertex-transitive graphs has been ongoing for more than half a century. Two important open problems include:
+  \begin{itemize}
+    \item Lovász Conjecture: Every connected vertex-transitive graph contains a Hamiltonian Path.
+    \item Parsons and others: Every connected Cayley graph contains a Hamiltonian cycle
+  \end{itemize}
+  The work of Witte, Gallian, Marušič, alongside countless others in the 20th century, made significant progress in tackling these problems.
+\end{frame}
+
+\begin{frame}{Three Key Results from the Literature}
+My research, covers three existing results from three papers in depth.
+  \begin{itemize}
+    \item Every connected Cayley graph on an abelian group is Hamiltonian.
+    \item Every connected Cayley graph on a \( p \)-group is Hamiltonian.
+    \item Almost all Cayley graphs are Hamiltonian.
+  \end{itemize}
+  There has also been a lot of progress on dihedral groups and certain types of group products.
+\end{frame}
+
+\begin{frame}{Original Research}
+The remaining part of my research focused on a sub problem in this area.
+What if we relaxed the problem of finding a Hamiltonian path to finding a spanning tree of maximum degree 3.
+\begin{itemize}
+\item Creating original proofs for results which are known for Hamiltonian paths
+\item Coming up with new constructions to create $3$-spanning trees for Cayley Graphs which may not be provably Hamiltonian
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Spanning Tree Algorithm for \(|X| \leq 2\)}
+  \textbf{Lemma 5.1:} Every connected Cayley digraph \( C(G, X) \) with \(|X| \leq 2\) has a spanning tree of maximum degree 3.
+  \begin{itemize}
+    \item If \( G \) is abelian:
+    \begin{itemize}
+      \item Any element \( g \) can be written as \( x^i y^j \).
+      \item Starting from identity, create a "rake", branching out in $x$ direction first then in $y$
+      \item This generates a tree without cycles.
+    \end{itemize}
+    \item If \( G \) is non-abelian:
+    \begin{itemize}
+      \item Use a breadth-first search from the identity.
+      \item Maintain:
+        \begin{itemize}
+          \item \( T := \emptyset \) (visited vertices)
+          \item \( Q := [1_G] \) (queue)
+          \item \( E := \emptyset \) (edge set)
+        \end{itemize}
+      \item While \( T \cup Q \subsetneq G \), repeat:
+        \begin{enumerate}
+          \item Pop \( g \) from \( Q \) and add to $T$
+          \item If \( gx \notin T \cup Q \), add to \( Q \), and add edge \( (g, gx) \) to \( E \)
+          \item Repeat the above with the second generator $y$
+        \end{enumerate}
+    \end{itemize}
+  \end{itemize}
+  Can be generalised: if $|X| \leq n$, we may construct a $(n+1)$-spanning tree.
+\end{frame}
+
+\begin{frame}{Every Connected Abelian Cayley Graph is 3-Spannable}
+  \textbf{Theorem 5.3:} Every connected Cayley graph on an abelian group of maximum degree 3 is 3-spannable.
+  \vspace{1em}
+  \begin{itemize}
+    \item Use induction to build up a spanning tree while adding in the generators one by one.
+    \item Use the structural equivalence of all the cosets to create disjoint copies of the same 3-spanning tree.
+    \item By vertex-transitivity, we may orient these trees so that the representative of the identity in each coset is a leaf.
+    \item Connect up these vertices with a path in the new generator
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Product of Cayley Graphs}
+  \textbf{Definition 5.8:} The direct product of two Cayley graphs \( C(G_1, X_1) \) and \( C(G_2, X_2) \) is:
+  \[
+    C(G_1 \times G_2, X), \text{ where } X = X_1 \times \{1_{G_2}\} \cup \{1_{G_1}\} \times X_2
+  \]
+  If \( X_1 \) and \( X_2 \) generate \( G_1 \) and \( G_2 \) respectively, then \( X \) generates \( G_1 \times G_2 \).
+  \vspace{1em}
+\end{frame}
+
+\begin{frame}{Products of 3-Spannable and Hamiltonian Cayley Graphs}
+  \textbf{Theorem 5.9:} The direct product of a 3-spannable Cayley graph and a Hamiltonian Cayley graph is 3-spannable.
+  
+ We may construct such a tree as follows:
+  \begin{itemize}
+  \item Create $|G_2|$ disjoint copies of the spanning tree of $G_1$ in each of the cosets of $G_1 \times \{1_{G_2}\}$
+  \item Orient the trees to ensure the identity representative is a leaf
+  \item Use the Hamiltonian path in $G_2$ to connect up these disjoint $3$-spanning trees
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Repeated direct products}
+\textbf{Corollary 5.10:} If \(C(G, X)\) is 3-spannable and \( C(G_1, X_1), \ldots, C(G_n, X_n) \) are Hamiltonian Cayley graphs, then:
+  \[
+    C(G_1, X_1) \times \cdots \times C(G_n, X_n)
+  \]
+  is a 3-spannable Cayley graph.
+  
+This can be used to construct complex $3$-spanning Cayley graphs
+\end{frame}
+
+\begin{frame}{Conclusion}
+Many of these ideas could be taken further...
+  \begin{itemize}
+    \item Showing that Dihedral groups are always $3$-spannable
+    \item Group theoretic tools like the Factor Group lemma could be used
+    \item Tightening the bound on max degree of spanning tree from $n+1$ to $n$ may be possible under certain conditions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questions?}
+  \centering
+  \Huge{Thank you!}
+\end{frame}
+
+\end{document}

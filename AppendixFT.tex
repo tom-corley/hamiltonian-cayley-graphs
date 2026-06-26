@@ -1,0 +1,28 @@
+\subsection{Proof of Frucht's Theorem}
+\begin{theorem}[Frucht's Theorem]
+For any finite group $G$, there exists some connected Cayley Graph $(V,E)$ such that $Aut(V) \cong G$.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be a finite group and pick a generating set of elements $X = \{x_1, \ldots , x_m\} \subset G$ of size $m$. Colour the edges of the Cayley Graph $C(G, X)$ in the usual way, such that an edge $(g, gx_i)$ has colour $i$. We now show that the set of automorphisms on $C(G,X)$ which also preserve edge colour is in fact a group isomorphic to $G$. Call this set $Aut_X(C(G,X))$.
+
+We first claim that an automorphism on the vertices $\phi$ is colour-preserving if and only if $\phi (gx) = \phi (g) x$ holds for all $g \in G$, $x \in X$. If $\phi$ is colour preserving, then for a given edge $g_1x = g_2$, we must have that $\phi (g_1)x = \phi(g_2) = \phi (g_1 x)$, which transitively shows the first direction. Conversely, assume that $\phi (g)x = \phi (gx)$ holds, then for any edge $g_2 = g_1x$, we have that $\phi(g_2) = \phi (g_1x) = \phi (g_1)x$, so the edges colour is preserved as $x$ in the image, and the claim is true.
+
+We now define for each $x_i \in X$ the map $\phi_i : G \to G$ by $\phi (g) = x_ig$. This preserves colour by the previous claim since $\phi_i (gx) = x_i(gx) = (x_ig)x = \phi_i(g)x$, using the associativity of $G$. We now show that these maps are in fact all of the colour-preserving automorphisms.
+
+Let $\phi$ be one such automorphism. Since $X$ is a generating set, we can write any group element as a product of generators: $g = s_1 \cdots s_n$, where each $s_i \in X$ (not necessarily distinct). Repeatedly applying the property $\phi(gx) = \phi(g)x$, we deduce:
+
+\begin{align*}
+\phi(g) &= \phi(1_G s_1 \cdots s_n) \\
+        &= \phi(1_G s_1 \cdots s_{n-1}) s_n \\
+        &\;\, \vdots \\
+        &= \phi(1_G) s_1 \cdots s_n \\
+        &= \phi(1_G)\, g.
+\end{align*}
+Therefore $\phi(g) = \phi_i (g)$ for some $i$, since $\phi(1_G)$ is some $x_i$, and so these maps encompass the full set of colour-preserving automorphisms.
+
+Now let us define the map $f : G \to Aut_X(C(G,X))$ by $g_i \mapsto \phi_i$. This is surjective since we established that all the colour-preserving isomorphisms are of the form $\phi_i$. The map is also a homomorphism since $\phi_hk (g) = (hk)g = h(kg) = h(\phi_k (g)) = \phi_h (\phi_k (g))$. Thus the map $f$ is a group isomorphism and we have $Aut_X(C(G,X)) \cong G$.
+
+If we now extend the Cayley Graph to a new graph $(V,E)$ by replacing each edge of a given colour by a distinct subgraph encoded to each colour, we do not alter the automorphism group, and thus have $Aut((V,E)) \cong Aut_X(C(G,X)) \cong G$ as required. 
+\end{proof}
+\pagebreak

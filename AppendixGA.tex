@@ -1,0 +1,96 @@
+\subsection{Almost all Cayley Graphs are Asymmetric}
+In this appendix we go cover some more background on how $Sym(V)$ may act on a graph, before showing a technical lemma, and then the main theorem that all graphs are asymmetric. 
+
+For a graph with vertex set $V$, $Sym(V)$ does not just on $V$ and its subsets, but also on $E(V_K)$ - the set of all $\binom{n}{2}$ possible edges between the vertices $V$ - and thus defines an action on the subsets of $E(V_K)$, which each correspond to one of the $\Gamma (n)$ labelled graphs on $n$ vertices. The map defining this action for some $S \subset E(V_K)$, is $S^g = \{(u^g, v^g) : (u,v) \in S\}$ as one would expect.
+
+The stabiliser of this action for a given labelled graph $X$, $Sym(V)_X$ is the set of permutations $g \in Sym(V)$, which fix the edges of $X$, under this action, or equivalently, the set of automorphisms on $X$. Furthermore, the orbit of the graph $X$, $X^{Sym(X)}$ is the set of labelled graphs which are isomorphic to $X$, which we will henceforth denote as $\mathcal{I}(X)$, the isomorphism class of $X$. By the Orbit-Stabiliser lemma it then follows that the size of the isomorphism class containing $X$ is then
+\begin{align}
+\frac{|Sym(V)|}{|Aut(X)|} = \frac{n!}{|Aut(X)|}.
+\end{align}
+Thus, if a graph is asymmetric, the denominator becomes $1$, and it then follows that $|\mathcal{I}(G)|= n!$. Before we argue the main result, we show the following technical lemma.
+
+\begin{alemma}
+The maximum number of orbits for a permutation $g$, among the set of permutations $g\in Sym(V)$ such that $supp_g(V))$ is of some even size $2a$, is achieved by the permutation with exactly $a$ cycles of length 2.
+\end{alemma}
+
+\begin{proof}
+Let $g\in Sym(V)$ be this permutation, then it has $a$ cycles of length two and $n-2a$ fixed points. Now consider how it acts on the set of possible edges $E(K_V)$. If neither of the two elements of a given edge are contained within the support, specifically they are not in any of the $a$ $2$-cycles, then the edge is fixed, otherwise it is part of a 2-cycle of edges.
+
+For those edges $(x,y) \in E(K_V)$ that are not fixed, either one or two of the vertices of an edge are contained in a $2$-cycle. The amount of such edges where one of the incident vertices is in the support is $2a(n-2a)$. To see this, note we pick one vertex from the support, and one from the remaining vertices. 
+
+In the second case, note that the vertices must appear in two different cycles, otherwise the two vertices are transposed, leaving the edge unchanged. Therefore there are $2a(a-1)$ possibilities, where we have divided by two to account for the fact each  of these non-fixed edges is chosen twice ($(x,y)$ and $(y,x)$). Therefore the number of orbits of length two in the action of $g$ on the edge set is 
+\begin{align*}
+a(a-1) + a(a-2a) = a(n-a-1),
+\end{align*}
+and thus the total number of orbits in the action of $g$ on $E(K_V)$ is the sum of the edges that are fixed, plus the number of orbits of size two.
+\begin{align*}
+(\binom{n}{2} - 2a(n-a-1)) + a(n-a-1) = \binom{n}{2} - a(n-a-1)
+\end{align*}
+\end{proof}
+
+\begin{atheorem} 
+Almost all graphs are asymmetric
+\end{atheorem}
+
+\begin{proof}
+As discussed above, if a graph is asymmetric, it has an isomorphism class of size $n!$. The set of isomorphism classes form a partition of the set of all labelled graphs. Thus, it is sufficient to show, that asymptotically as $n$ approaches infinity, the number of isomorphism classes approach $\frac{2^{\binom{n}{2}}}{n!}$. 
+
+Fix some permutation $g \in Sym(V)$ and assume it has $r_g$ orbits partitioning the set of the set of edges $E(K_V)$. Consider the number of graphs fixed under it. A graph $X \subset E(K_V)$ which is fixed under $g$ must then contain either all or none of the edges in each of the $r_g$ orbits. 
+
+To see this, if a graph contains only some edges in one of the orbits, at least one of those edges will be mapped to some edge not included in the graph, otherwise this smaller subset of the orbit would itself be an orbit of $g$ in this action, a contradiction.
+
+Since these orbits do not overlap, a graph fixed under $g$ can have any combination of the above orbits, and hence there are $2^{r_g}$ subsets in $Fix_{2^{E(V_K)}}(g)$. In other words, there are $2^{r_g}$ labelled graphs fixed under the chosen permutation $g$ in the action of $Sym(V)$ on the power set $2^{E(K_V)}$ of all labelled graphs on $n$ vertices.
+
+Applying the not Burnside lemma, we then have that the number of isomorphism classes, or equivalently, orbits of the action of $Sym(V)$ on the set of labelled graphs with vertex set $V$  is
+\begin{align*}
+\frac{1}{n!} \sum_{g \in \text{Sym}(V)} 2^{r_g}.
+\end{align*}
+
+We now seek to bound the above quantity in terms of $n$. To do so, we fix some even integer $m \leq n - 2$ and partition the set of possible permutations $g \in Sym(V)$ into the following three classes. 
+\begin{itemize}
+\item $\mathcal{C}_1$: The identity permutation $1_{Sym(V)}$
+\item $\mathcal{C}_2$: The set of permutations $g$ such that $|supp_g(2^{E(K_V)})| \leq m$; those permutations which fix all but a maximum of $m$ labelled graphs.
+\item $\mathcal{C}_3$: The remaining permutations
+\end{itemize}
+
+The sizes of these are bounded by the following:
+\begin{itemize}
+\item $|\mathcal{C}_1|$ = 1
+\item $|\mathcal{C}_2| \geq \binom{n}{m}m! < n^m$
+\item $|\mathcal{C}_2| < |Sym(n)| < n! < n^n$
+\end{itemize}
+Where for the second class, we use the fact that the remaining $m-n$ elements are fixed, so we can choose an arbitrary $m$ elements ($\binom{n}{m}$ such choices), to permute among themselves (which we can do in $m!$ ways), including ways where some elements are fixed, and thus also counting (though possibly more than once) permutations with supports strictly smaller than $m$. 
+
+Using the technical lemma, we know that within these classes, the maximum number of orbits on pairs on a permutation satisfying $s$ is achieved by the permutation with $r$ cycles
+
+Therefore we can split the sum over these three classes and bound it accordingly:
+
+\begin{align*}
+\sum_{g \in \mathrm{Sym}(V)} 2^{r_g} 
+&\leq 2^{\binom{n}{2}} + n^m \cdot 2^{\binom{n}{2} - (n-2)} + n^n \cdot 2^{\binom{n}{2} - \frac{nm}{4}} \\
+&= 2^{\binom{n}{2}} \left( 1 + n^m \cdot 2^{-(n-2)} + n^n \cdot 2^{-\frac{nm}{4}} \right)
+\end{align*}
+
+Next, we show that the two terms $n^m2^{-(n-2)} + n^n2^{-\frac{nm}{4}}$ are $o(1)$.
+
+We can use logarithms to rewrite $n^m$ as $2^{mlogn}$, and $n^n$ as $2^{nlog(n)}$, and thus can rewrite them as 
+\begin{align*}
+2^{mlog(n) - n + 2} + 2 ^{nlog(n) - \frac{nm}{4}}
+\end{align*}
+By choosing sufficiently large $m > 4log(n)$, which we can do for large $n$ as $n - 2 >> 4log(n)$, the exponents will both tend to negative infinity as $n$ grows to infinity, thus showing that the number of isomorphism classes among labelled graphs on $n$ vertices is at most
+\begin{align*}
+\frac{2^{\binom{n}{2}}}{n!} (1 + o(1))
+\end{align*}
+
+For the final step of the proof, let $0 \leq \mu_n \leq 1$ be the proportion of the isomorphism classes on $n$ vertices, which represent a graph which is asymmetric. Using the orbit-stabiliser argument from earlier, if a graph is not asymmetric, it's isomorphism class has size at most $\frac{n!}{2}$, so we have that the average (more specifically the expected) size of an isomorphism class is upper bounded by
+
+\begin{align*}
+\mu_n n! + (1-\mu_n) \frac{n!}{2} = \frac{n!}{2} (2\mu_n + (1 - \mu_n)) = \frac{n!}{2} (1 + \mu_n)
+\end{align*}
+Since these isomorphism classes partition the set of labelled graphs on $n$ vertices, and we have bounded above both their size, and the number of them, we have an overall bound on the number of labelled graphs, and we can cancel factors to deduce
+\begin{align*}
+2^{\binom{n}{2}} < \frac{n!}{2} (1 + \mu_n) \frac{2^{\binom{n}{2}}}{n!} (1 + o(1)) = 2^{\binom{n}{2} - 1}(1+\mu_n)(1 + o(1)).
+\end{align*}
+Since the $o(1)$ gets arbitrarily close to zero, we must have that $\mu_n \to 1$ asymptotically, and thus we conclude the proportion of isomorphism classes representing asymmetric graphs tends to 1. The proportion of labelled graphs on $n$ vertices which are asymmetric is greater than the proportion of isomorphism classes which represent an asymmetric graph, and thus, this also approaches $1$ asymptotically, and we conclude the desired result.
+\end{proof}
+\pagebreak

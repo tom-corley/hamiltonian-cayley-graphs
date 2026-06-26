@@ -1,0 +1,309 @@
+\section{Spanning Trees in Cayley Graphs}
+
+If we weaken the hypothesis of Lovasz's conjecture slightly to instead require that every Cayley graph has a spanning tree of maximum vertex degree 3, we still include all Hamiltonian paths, but now also include another class of trees featuring forking paths. We now consider what we can construct using these new trees. Henceforth, we will use the term ``$3$-spanning tree`` for one of these constructions, and say a Cayley Graph is ``$3$-spannable`` if such a tree exists. 
+
+The following will include some original proofs of weaker versions of aforementioned Hamiltonicity results, with a view to later developing a range of stronger tools with which to extend the existing literature.
+
+\subsection{Building Intuition} 
+
+One fairly intuitive construction is that, for any Cayley digraph on a generating set of size $2$, we can use a binary tree with the identity at its root to construct a $3$-spanning tree. We formalise this below.
+
+\begin{lemma}
+Every connected Cayley digraph $C(G,X)$ such that $|X| \leq 2$ has a minimal spanning tree of maximum degree $3$
+\end{lemma}
+\begin{proof}
+The case $|X| = 1$ is clear, so assume instead that $X = \{x,y\}$. Since the graph is connected, this is a generating set. If $G$ is abelian, we can write any element $g$ as an ordered word $x^i y^j$ for some $0 \leq i < |x|$ and $0 \leq j < |y|$. We can then, starting at the identity $1_G$, repeatedly branch out in both the $x$ and $y$ directions from each vertex successively, until all elements have been reached.
+
+If $G$ is not abelian, we need to exercise a bit more caution, as there can be multiple words for a given element, which can create cycles in the tree. If we traverse the group with a breadth-first approach in the following way using an ordered queue, we can still construct a similar tree. Initialise $T:= \{\}$ as an empty set, to represent the set of visited vertices, and let $Q := [1_G]$ be a ordered queue of elements to visit, and finally initialise an empty edge set $E = \{\}$.
+
+Repeat the following steps while $S \cup Q$ is a proper subset of $G$.
+\begin{enumerate}
+\item Remove the element $g$ at the head of the queue
+\item If $gx \notin T \cup Q$ add $gx$ to $Q$ and add the edge $(g,gx) \in E$.
+\item Repeat the above step for $gy$ instead of $gx$.
+\end{enumerate}
+\end{proof}
+
+We ensure that each element is only added to the tree in one place, but also that all possible elements are generated, as all possible words up to equivalence are explored. Above we have conceived a breadth-first approach to adding in vertices using a queue like structure, but a depth-first approach using a last-in-first-out stack would have also worked. It is also worth noting that the above argument can be generalised to deduce that for a generating set $X$ of size $n$, we can form an $n+1$-spanning tree, by using an $n$-ary tree. An example of this algorithm being applied to find a $3$-spanning tree of the Cayley digraph $C(A_4, \{(1,2,3), (2,3,4)\})$ can be found in Appendix D.
+
+%We can use the existence of $3$-spanning trees in all $2$-generated groups to show the following.
+
+%\begin{lemma}
+%All connected circulant graphs are $3-spannable$. 
+%\end{lemma}
+
+%\begin{proof}
+%Let $C(\mathbb{Z}_n,X)$ be a connected circulant graph. It follows that $X$ is a generating set, so it is sufficient to show that there is some subset
+% of
+% $X' = \{a,b\}$ of size two which also generates $\mathbb{Z}_n$. 
+
+%It is sufficient to find $a,b \in \mathbb{Z}_n$ which are coprime, since by Bezout's Lemma from number theory, we can find $r,s \in \mathbb{Z}$ such that $ra + sb = 1$, and then take $nra + nsb = n(ra + sb) = n$. 
+
+%Assume for a contradiction that there is no such pair. Then there is some integer $p$ that divides every element in $X$, but then there must be some integer $p$ dividing all of the generators, and so we cannot generate any elements which are not divisible by p. There must be some element in the group not divisible by p, so we have a contradiction on $X$ being a generating set.
+
+%We then apply the previous result to construct a $3$-spanning tree on $C(\mathbb{Z}_n,X')$. Since this Cayley graph is a subgraph of the original circulant graph, the constructed tree is also a $3$-spanning tree on $C(\mathbb{Z}_n,X)$.
+%\end{proof}
+
+%In 2010, Alspach and Chen [22] showed that all connected Cayley graphs on the Dihedral group $D_n$ for even $n$ are Hamiltonian. We wish to extend this result to show there is a $3$-spanning tree on all connected Cayley graphs on an arbitrary dihedral group.
+
+%\begin{lemma}
+%Every Connected Cayley Graph on the Dihedral Group $C(D_n, X)$ such that some $x \in X$ generates the cyclic subgroup of order $n$ has a spanning degree of max degree 3.
+%\end{lemma}
+
+%\begin{proof}
+%By the previous result, it is sufficient to show that there is a generating subset of $X$ of size two. There must be some rotation $y \in X$ in the generating set as these cannot be generated by rotations alone. If we can generate all of the rotations cyclically with one generator $x$, then $D_n = \langle x\rangle \cup \langle x \rangle y$, so $G = \langle x,y \rangle$ and we can apply lemma 5.1.
+%\end{proof}
+
+%\begin{lemma}
+%Every connected Cayley graph on a dihedral group $D_n$ is $3$-spannable.
+%\end{lemma}
+
+%\begin{proof}
+%Let $C(G,X)$ be such a Cayley graph. By the earlier cited paper, we can form a Hamiltonian cycle if $n$ is even, so assume $n$ is odd. We seek to construct a $3$-spanning tree by first constructing a $3$-spanning tree on the cyclic normal subgroup generated by the rotations. We proceed by cases on the contents of the generating set $X$.
+
+%Case 1: If there are two rotations of coprime order, than as in the proof for circulant graphs, we may construct some $3$-spanning tree on the cyclic group $N \cong \mathbb{Z}_n$ generated by the rotations. By the normality of this subgroup, we may treat the coset $H\tau$ as $\tau H$, which allows the same multiplicative structure on the right as in the first coset (a later result will illustrate this argument in more detail). So we may construct two isomorphic $3$-spanning trees in each of the cosets. These can then be joined by a reflection edge, which must necessarily exist. By reorienting the trees it can be ensured these are between leaf vertices.
+
+%Case 2: Assume instead that there are some rotations in the generating set $X$, but these only generate a subgroup of the cyclic subgroup of rotations. 
+
+%Otherwise, there must be at least two reflections $\sigma^i \tau, \sigma^j \tau$. Each of these will induce a matching between the rotations and reflections in $D_n$, by combining these two matchings, we will have a spanning subgraph of $C(G,X)$ of maximum degree and can then repeatedly delete edges that form cycles until we have   
+%\end{proof}
+
+\subsection{Abelian Groups and Normal Subgroups}
+
+We will now explore some arguments which use subgroups to iteratively construct $3$-spanning trees. 
+
+\begin{lemma}
+A generating set $X$ is minimal if and only if, no generator can be written as a word in the other generators, that is, for any $x \in X$ there exists no $x_1, \ldots, x_n \in X \setminus x$ such that $x = x_1 \cdots x_n$.
+\end{lemma}
+
+\begin{proof}
+Assume $X$ is a minimal generating set of $G$, and for a contradiction that some generator $x$ can be written as some product $x_1 \ldots x_n$ with $x_i \in X \setminus x$. But then given a word in $X$ for any element $g \in G$ we can replace any occurrence of $x$ by the product $x_1 \ldots x_n$, and thus $X \setminus x$ generates $G$, contradicting the minimality of $X$.
+
+Conversely, if each $x$ cannot be written as a word in $X \setminus x$ then  $x \notin \langle X \setminus x \rangle$, so $\langle X \setminus x \rangle < G$, and thus $X$ is minimal.
+\end{proof}
+
+We are now in a position to revisit the topic of section 4.1 in the previous chapter.
+
+\begin{theorem}
+Every Connected Cayley graph $C(G,X)$ on a finitely generated Abelian group is 3-spannable.
+\end{theorem}
+
+\begin{proof}
+Since the graph is connected,  $X$ generates $G$. Assume without loss of generality that $X$ is minimal, as if not, we can find a subset of $X$ which is, and then apply the same argument. We will use an induction argument on the number of generators $|X|$. In the base case $|X| = 1$, we have a cyclic group, which trivially constructs a hamiltonian path, which is then also a 3-spanning tree.
+
+Now assume instead $X = \{x_1, \ldots, x_n\}$ for some $n > 1$ and let $H$ be the subgroup $ \langle X \setminus x_n \rangle$. Since $X$ is minimal, this is a proper subgroup of $G$ generated by $n-1$ elements, and so by the induction hypothesis, the subgraph $C(H, X \setminus x)$ is 3-spannable. For each of the cosets of $H$ in $G$, we can form an identical tree, and then by the vertex transitivity of $C(G,X)$, we can orient these trees such that the identity or its representative in the other cosets is a leaf vertex.
+
+Since $G$ is abelian, we must have $H \triangleleft G$, so we can define the quotient group $G/H$. We now show that the map ${x_n}^i \mapsto Hx_n^i$ is a group isomorphism $f: \langle x_n \rangle \to G / H$. The map is well defined as it uses the natural operation on $G/H$. It is a homomorphism as
+\begin{align*} 
+f({x_n}^i) f({x_n}^j) &= H{x_n}^i H{x_n}^j \\
+&= H{x_n}^i {x_n}^j \\
+&= H{x_n}^{i+j} \\
+&= f({x_n}^{i+j}) \\
+&= f(x_n^i x_n^j).
+\end{align*}
+It is also injective, as if $Hx_n^i = Hx_n^j$, then $H = Hx_n^i x_n^{-j} = Hx_n^{i-j}$, implying $i=j$, since $X$ is minimal, and so by lemma 5.2, $x_n$ cannot be written as a word in the other generators, and so $x_n \notin H$. Finally, it is surjective, as for any element $Hg$ in $G/H$, we can write $g$ as a word in $X$. Then, since $G$ is abelian, we can reorder this word to the form $x_1^{i_1} x_2^{i_2} \ldots x_n^{i_n}$. Then 
+\begin{align*}
+Hg &= Hx_1^{i_1} x_2^{i_2} \ldots x_n^{i_n} \\
+&= Hx_2^{i_2} \ldots x_n^{i_n} \\
+&= \cdots \\
+&= H{x_n}^{i_n},
+\end{align*}
+where we have that $Hx_i = H$ for $i \in \{1, \ldots, n - 1\}$ since then $x_i \in H$. Thus the map $f$ is a group isomorphism, so we may identify each coset by some $x^i$.
+
+It then follows that the path $1, x_n, \ldots, x^{|x_n|-1}_n$ connects each of the spanning 3-trees for the cosets. Since we previously oriented the representatives of the identity in each coset to be leaves, we are only adding edges to leaf vertices, and therefore have preserved the maximum degree of 3. Furthermore, the constructed graph is still a tree, since we have only added bridge edges between connected components. We have thus formed a $3$-spanning tree over the entire group, and are done by induction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={circle, draw, fill=black, inner sep=1.2pt},
+  level distance=8mm, sibling distance=6mm,
+  >=Stealth,
+  edge from parent/.style={draw, thick} % undirected tree edges
+]
+
+% Tree macro
+\newcommand{\drawtree}[4]{
+  \begin{scope}[xshift=#1cm]
+    \node (r#3) {}
+      child {node (a#3) {}
+        child {node (l#3) {}}
+      }
+      child {node {}};
+    \node[draw=none, fill=none] at (0,-2.1) {$#4$};
+  \end{scope}
+}
+
+% Trees with labels
+\drawtree{0}{0}{1}{H}
+\drawtree{3.5}{0}{2}{Hx_n}
+\drawtree{7}{0}{3}{H{x_n}^2}
+\drawtree{13}{0}{n}{H{x_n}^{|x_n|-1}}
+
+% Dashed horizontal arrows between leaves
+\draw[dashed, ->] (l1) -- (l2);
+\draw[dashed, ->] (l2) -- (l3);
+
+% Horizontal arrow broken by ellipsis
+\draw[dashed] (l3) -- (10.3,-2); % to before dots
+\node[draw=none, fill=none] at (10.8,-2) {\Large$\cdots$};
+\draw[dashed, ->] (11.3,-2) -- (ln); % from after dots to final
+
+\end{tikzpicture}
+\caption{Illustration of the construction in the above proof}
+\end{figure}
+
+This argument does not generalise well to non-abelian groups, because the cosets do not necessarily behave in the same ordered structure. For example, consider the Cayley Graph on $S_4$ with the generating set of adjacent transpositions $X = \{(1,2), (2,3), (3,4)\}$. Consider the subset $H:= \langle (1,2),(2,3)\rangle \cong S_3$. The induced subgraph $C(H, \langle (1,2),(2,3)\rangle) \leq C(S_4, X)$ is a $6$-cycle $((), (1,2), (1,3,2), (1,3), (1,2,3), (2,3))$. Letting $x = (1,2)$, $y = (2, 3)$, $z = (3,4)$. The cosets of $H$ are then the following.
+\begin{itemize}
+\item $H = \{(), (1,2),(1,3),(2,3),(1,2,3),(1,3,2)\}$
+\item $Hz = \{(3,4), (1,2)(3,4), (1,4,3), (2,4,3), (1,2,4,3), (1,4,3,2)\}$
+\item $Hzy = \{(2,3,4),(1,3,4,2),(1,4,2,3),(2,4),(1,3)(2,4), (1,4,2)\}$
+\item $Hzyx = \{(1,2,3,4),(1,3,4),(1,4)(2,3),(1,2,4),(1,3,2,4),(1,4)\}$
+\end{itemize}
+However, the cosets are no longer closed under multiplication by elements within $H$. This is because we can no longer, as we could in the abelian case, simply reorder a word, and absorb the generators into the coset. One example of this would be for $(2,3,4) \in Hzy$, $(2,3,4)x = (2,3,4)(1,2) = (1,2,3,4) \in Hzyx \neq Hzy$. Thus we may not be able to form identical 3-spanning trees in each of the cosets. In the subgraph $C(G, \{x, y\})$ there are three other connected components than H, that are identical looking $6$-cycles, but interestingly, they are each a mix of the other three cosets. Algebraically, this can be explained by the fact that $(xy)^3 = 1$, and so each element is part of a $6$-cycle which alternates between $x$ and $y$ edges.
+\begin{comment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{S4QH.png} % Adjust width as needed
+    \caption{Cayley Graph $C(S_4, \{x,y\})$}
+    \label{fig:sample-image}
+\end{figure}
+\end{comment}
+These four disjoint 6-cycles can joined up to form a 3-spanning tree for $C(S_4, \{x,y,z\})$ by deleting an edge in each of the 6-cycles, and then adding three bridge edges from the coset $H$ to elements of $Hz$ in each of the three other cycles using. The following three are one possible choice:
+\begin{itemize}
+\item $() \mapsto (3,4)$
+\item $ (1,3) \mapsto (1,4,3)$
+\item $ (1,2,3) \mapsto (1,2,4,3)$
+\end{itemize}
+We then have the following $3$-spanning tree
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{S43Span.png}
+    \caption{3-Spanning tree on $C(S_4, \{x,y,z\})$}
+    \label{fig:sample-image}
+\end{figure}
+
+In this case, $H$ is not a normal subgroup of G, since for example $(3,4)(1,3)(3,4)^{-1} = (1,4) \notin H$. But the question now arises, of whether we are guaranteed nicer behaving cosets if the subgroup formed by removing a generator is normal.
+\begin{lemma}
+Let $C(G,X)$ be a connected Cayley graph on a minimal generating set, for which there exists some generator $x \in X$ with $H = \langle X \setminus x \rangle \triangleleft G$ and $C(H, X \setminus x)$ $3$-spannable. Then $C(G,X)$ is $3$-spannable.
+\end{lemma}
+
+\begin{proof}
+As in the earlier proof for finitely generated abelian groups, we require that we can form identical spanning subtrees on each of the cosets of H. It is sufficient to show that the cosets are closed under multiplication by the other generators. 
+
+Fix $Hg \in G/H$. which is a well defined group by the assumption $N \triangleleft G$. Since $X$ is generating by lemma 3.4, we can write $g = x_1\cdots x_n$ as some finite word of length $n$, where some $x_i$ may be equal to x. We can then split this product into finitely many subwords on $X \setminus x$, broken up by subwords on $\{x\}$. Thus we can express $g$ in the following way 
+\begin{align}
+g = x^{i_1}w_1x^{i_2}w_2 \cdots x^{i_r}w_rx^{i_{r+1}}
+\end{align}
+where $i_k \in {0,\ldots , |x|-1}^n$ and $w_i$ are words in $X \setminus x$.
+By the normality of $H$, we have $Hx^{i_k} = x^{i_k}H$. Also, since $w_i$ is a product of elements in $H$, we have $Hw_i = H$ for each subword $w_i$ over $X \setminus x$. Thus we can write
+\begin{align*}
+Hg &= (Hx^{i_1})w_1x^{i_2}w_2 \cdots x^{i_r}w_rx^{i_{r+1}} \\
+   &= x^{i_1}(Hw_1)x^{i_2}w_2 \cdots x^{i_r}w_rx^{i_{r+1}} \\
+   &= x^{i_1}(Hx^{i_2})w_2 \cdots x^{i_r}w_rx^{i_{r+1}} \\
+   &= x^{i_1}x^{i_2}Hw_2 \cdots x^{i_r}w_rx^{i_{r+1}} \\
+   &= \cdots \\
+   &= x^{i_1}x^{i_2}\cdots x^{i_r}x^{i_{r+1}}H \\
+   &= Hx^{i_1}x^{i_2}\cdots x^{i_r}x^{i_{r+1}}
+\end{align*}
+So all cosets are of the form $Hx^i$ for some $0 \leq i < |x|$. Furthermore, the cosets are closed under multiplication by elements within $h$, as by normality $Hx^ih = x^iHh = x^iH = Hx^i$. This allows the construction of $|G/H|$ identical 3-spannable trees for each coset of $H$, which as in lemma 5.3, by vertex transitivity, can be oriented such that the identity, or its representative in the cosets $x^i$, is a leaf vertex. These can then be connected by edges in the $x$ direction from $Hx^i$ to $Hx^{i+1}$. Since we have only added edges to leaf vertices, and have only added bridge edges between components, we have constructed a 3-spanning tree for the entire graph.
+\end{proof}
+Readers might be wondering for which types of groups $G$ and generating sets $X$, a $3$-spanning tree of $C(G,X)$ can be built up in this way, leading to the following definition.
+\begin{definition}
+For a group $G$, generated by some generating set $\langle \{x_1, \ldots , x_n\} \rangle$ we will call a series,
+\begin{align*}
+1 = G_0 \triangleleft G_1 \triangleleft \cdots \triangleleft G_n = G
+\end{align*}
+such that $G_i = \langle \{x_1, \ldots , x_i\} \rangle$ for $i \geq 1$, a subnormal generating series for $G$.
+\end{definition}
+
+\begin{lemma}
+If we can find a subnormal generating series $G$ using some finite and minimal generating set $X = {x_1, \ldots, x_n}$, then $C(G,X)$ is 3-spannable.
+\end{lemma}
+
+\begin{proof}
+We induct on the length of the series $n$. The base case $n = 1$ is clear, as all cyclic groups are Abelian and therefore all Cayley graphs upon them are 3-spannable. Otherwise assume that, $n > 1$ and then by the inductive hypothesis, the result holds for $H = G_{n-1} = \langle \{x_1, \ldots x_{n-1}\} \rangle$. Then the induction step follows by lemma 5.4, and we are done.
+\end{proof}
+
+One class of groups for which we can construct subnormal generating series and hence $3$-spanning-trees are the following.
+
+\begin{definition}
+A group $G$ is called a Dedekind group if for any subgroup $H \leq G$, $H \triangleleft G$. 
+
+A non-abelian Dedekind group is called a Hamiltonian group.
+\end{definition}
+While the above result is useful, such a construction falls short for simple groups like $A_n$ for $n \geq 5$ and the projective special linear groups $PSL(n,q)$, for which we cannot find proper non-trivial normal subgroups, or a subnormal generating series. But first, let us consider direct products of Cayley graphs.  
+
+%Think about coset argument of adding another generator, assuming coset is n-spannable, i.e H =<x,y> has a Hamiltonian path can we make <x,y,z> work while keeping 3-spanning property
+
+%\begin{theorem} If there is a Hamiltonian path in the cosets of some subgroup on two generators, we can extend it to a spanning tree of degree 3 of the whole group
+%\end{theorem}
+
+%\begin{proof}
+%No idea how...
+%\end{proof}
+
+\subsection{Direct Products of Cayley Graphs}
+
+\begin{definition}
+The direct product of two Cayley Graphs $C(G_1, X_1)$, $C(G_2, X_2)$ is 
+\begin{align*}
+C(G_1 \times G_2, X)
+\end{align*}
+where $X = X_1 \times \{1_{G_2}\} \cup \{1_{G_1}\} \times X_2$
+\end{definition}
+
+If $X_1$ and $X_2$ generate $G_1$ and $G_2$ respectively, it follows that $X$ generates the direct product of the two groups.  
+
+\begin{theorem}
+The direct product of a 3-spannable Cayley graph and a Hamiltonian Cayley graph is 3-Spannable.
+\end{theorem}
+
+\begin{proof}
+Let $C(G_1, X_1)$ be 3-spannable and $C(G_2, X_2)$ be Hamiltonian. Since $G_1 \times \{1_{G_2}\} \triangleleft G_1 \times G_2$ we can construct $|G_2|$ identical disjoint spanning trees corresponding to each of the cosets of the subgroup $G_1 \times \{1_{G_2}\}$. These trees partition the entire vertex set of $G_1 \times G_2$.
+
+It remains to connect up this forest of 3-spanning trees into one 3-spanning tree using edge generators from $X_2$, without violating the valency constraint of 3. By the properties of trees, there is at least one leaf node $(g,h)$ on each tree, where $g \in G_1$ is fixed but $h \in G_2$ varies over the $|G_2|$ cosets. Since $G_2$ is abelian, by theorem 4.7, there is a Hamiltonian cycle of $C(G_2, X_2)$, but we can offset this sequence by $g$ in $G_1$, and delete the last edge, in order to form a Hamiltonian path which visits the leaf in each tree. Since we have only added to leaf vertices, and by a maximum of two edges, the maximum valency of the subgraph is still three, and it is now connected, as we can travel within the trees and between them arbitrarily. 
+
+The subgraph is also still acyclic, since we cannot have created a cycle within any of the previously disjoint trees, as we have added no edges within them, so any cycle must be split across several trees. But then, each edge between different $G_1$ trees is a bridge, since there is only one path along which to change trees. Thus there is no way for a cycle to get back to the starting tree without reusing an edge, and we have successfully created a 3-spanning tree on the direct product of the two Cayley Graphs.
+\end{proof}
+
+
+This result allows for extensive freedom to construct $3$-spannable Cayley graphs by starting with a $3-spannable$ tree on the left taking arbitrarily many direct products with Hamiltonian Cayley Graphs on the right.
+\begin{corollary}
+Let $C(G,X)$ be a $3$-spannable Cayley graph and let $C(G_1,X_1), \ldots, C(G_n, X_n)$ be a finite sequence of Hamiltonian Cayley graphs. Then the direct product
+\begin{align*}
+C(G,X) \times C(G_1, X_1) \times \cdots \times C(G_n, X_n)
+\end{align*}
+is a $3$-spannable Cayley graph.
+\end{corollary}
+
+To conclude, here are a few possible constructions of $3$-spannable Cayley graphs.
+\begin{itemize}
+\item $G \times \mathbb{Z}_m$ where $G$ is a group of order $p^n$ and $\mathbb{Z}_m$ is a cyclic group
+\item $G \times H$ where $G$ is a Hamiltonian group and $H$ is abelian.
+\item $G_1 \times \cdots \times G_n$, for $|G_i| = p_i^{n_i}$, where $n_i$ are positive integers, and $p_i$ are primes. Through decomposing a natural number $n$ into its prime factors, this allows for the construction of a $3$-spannable tree on a group of every possible size, in particular for those $n$ such that some $n_i \geq 3$, or equivalently those dividing some cube, we may construct a non-abelian $3$-spannable Cayley graph, since we can include of non-abelian group of order $p_i^{n_i}$ in the direct product for $n_i \geq 3$.
+\end{itemize}
+
+\subsection{Symmetric and Alternating Groups}
+
+A lot of the preceding arguments have relied on being able to find normal subgroups in the graph to take subgraphs over, but what happens when this is no longer possible. We discussed one 3-spannable Cayley Graph of $S_4$, which motivates the question of whether $S_n$ has a 3-spannable Cayley digraph for every $n$, and if so whether all connected Cayley digraphs on $Sym(n)$ are 3-spannable.
+
+The first question is substantially easier to answer. One may conceive the generating set $X = \{(1, 2), (1, 2, \ldots n)\}$ of size two for $Sym(n)$, from which it then follows by lemma 5.1 that the Cayley graph $C(Sym(n), X)$ is $3$-spannable. For a larger generating set it is not so simple. Many generating sets of $Sym(n)$ do not contain a minimal generating set of size two, one clear example of which would be the set of transpositions, here any two can only generate a subgroup isomorphic to $Sym(3)$ or $\mathbb{Z}_2 \times \mathbb{Z}_2$. We now look to use a normal subgroup, the alternating group $A_n$, as a stepping stone.
+
+\begin{lemma}
+Let $X$ be a generating set of $S_n$ such that there exists a $3$-spanning tree in the induced subgraph on the vertices of $A_n$, then there exists a $3$-spanning tree in $C(S_n, X)$ 
+\end{lemma}
+
+\begin{proof}
+If there is such a $3$-spanning tree, then by the normality of $A_n \triangleleft S_n$ we may construct an identical $3$-spanning tree in the other coset of $A_n$ in the graph. Since $X$ generates the whole of $S_n$ it must contain some odd permutation, which we can then use as a bridge edge between a leaf vertex of each tree. Using the vertex-transitivity of Cayley graphs, we may reorient the second tree so that the both sides of the bridge were originally leaves before this edge was added. Then by the usual argument, we have not increased the maximum degree of the subgraph, and have thus constructed a $3$-spanning tree in $C(S_n,X)$.
+\end{proof}
+
+In the above proof it is necessary that the generating set $X$ contains even permutations, as these are necessary for adjacencies between members of $A_n$. In reality, this may not be the case, as all even permutations can be generated by odd permutations, for example there are many generating sets containing only transpositions. In these generating sets in which there are no even permutations, the two cosets of $A_n$ become independent sets partitioning the graph, and thus in this case $C(S_n,X)$ is bipartite.
+
+
+
+
+
+
+
+

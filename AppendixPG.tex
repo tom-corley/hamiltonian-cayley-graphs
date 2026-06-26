@@ -1,0 +1,153 @@
+\subsection{Finding Hamiltonian Cycles in Cayley Graphs Computationally}
+The author has also utilised the computational algebra package SageMath, which can be written with Python, in order to use computational techniques to study the Hamiltonicity of connected Cayley Graphs. By Cayley's theorem, every group $G$ can be realised as a subgroup of the symmetric group $Sym(|G|)$, and in Sage, all groups are implemented as permutation groups. We endeavour to find a Hamiltonian cycle on every Cayley Graph on a group of order less than $16$. Below is a list of the possible groups of order less than $15$, as implemented in Sage
+
+\begin{lstlisting}[caption={Groups of order less than 15 in SageMath}, label={lst:group-list}]
+groups = [
+    SymmetricGroup(1),
+    SymmetricGroup(2),
+    CyclicPermutationGroup(3),
+    CyclicPermutationGroup(4),
+    KleinFourGroup(),
+    CyclicPermutationGroup(5),
+    CyclicPermutationGroup(6),
+    SymmetricGroup(3),
+    CyclicPermutationGroup(7),
+    CyclicPermutationGroup(8),
+    direct_product_permgroups([CyclicPermutationGroup(4), CyclicPermutationGroup(2)]),
+    direct_product_permgroups([CyclicPermutationGroup(2)] * 3),
+    DihedralGroup(4),
+    QuaternionGroup(),
+    CyclicPermutationGroup(9),
+    direct_product_permgroups([CyclicPermutationGroup(3)] * 2),
+    CyclicPermutationGroup(10),
+    DihedralGroup(5),
+    CyclicPermutationGroup(11),
+    CyclicPermutationGroup(12),
+    direct_product_permgroups([CyclicPermutationGroup(6), CyclicPermutationGroup(2)]),
+    DihedralGroup(6),
+    AlternatingGroup(4),
+    DiCyclicGroup(3),
+    CyclicPermutationGroup(13),
+    CyclicPermutationGroup(14),
+    DihedralGroup(7),
+    CyclicPermutationGroup(15),
+]
+\end{lstlisting}
+
+Next, we include a function which, for a given group, extracts a list of all possible inverse-closed generating sets, so that it may be used to build every possible Cayley graph on that group:
+
+\begin{lstlisting}[caption={Function which generates all inverse-closed generating sets for a given group}, label={lst:inverse-closed}]
+from itertools import combinations
+
+def inverse_closed_generating_sets(G):
+    # Initialise the identity and the list of possible generators
+    identity = G.identity()
+    elements = [g for g in G if g != identity]
+
+    # Helper function checks whether a subset is inverse closed
+    def is_inverse_closed(S):
+        return all(g.inverse() in S for g in S)
+
+    # Python itertools library allows for runtime efficient checking of all subsets
+    valid_sets = []
+    for r in range(1, len(elements)+1):
+        for subset in combinations(elements, r):
+            S = set(subset)
+            if is_inverse_closed(S) and G.subgroup(S) == G:
+                # Append each inverse-closed subset which generates G to the output
+                valid_sets.append(S)
+
+    return valid_sets
+\end{lstlisting}
+
+A backtracking algorithm was then implemented to search for Hamiltonian cycles in the Cayley graph \( C(G, X) \), using depth-first search. The search terminates early when a cycle is found.
+
+\begin{lstlisting}[caption={Function which implements a depth first search backtracking algorithm to find a Hamiltonian cycle in a Cayley Graph}, label={lst:hamiltonian-search}]
+# Backtracking Algorithm to find a Hamiltonian cycle in a Cayley Graph
+def find_ham_cycle(G, X):
+    # Helper function for depth first search
+    def dfs(group, adj, path, visited, n, cycles):
+        # Short circuit to prune existing branches if a cycle has been found
+        if len(cycles) > 0:
+            return
+        current = path[-1]
+        # If we have found a hamiltonian path
+        if len(path) == n:
+            # Check if we can close it and thus find a hamiltonian cycle
+            if group.identity() in adj[current]:
+                cycles.append(path[:])
+            return
+        
+        # Add each neighbour that has not yet been visited
+        for nbr in adj[current]:
+            if nbr not in visited:
+                visited.add(nbr)
+                path.append(nbr)
+                dfs(group, adj, path, visited, n, cycles)
+                path.pop()
+                visited.remove(nbr)
+
+    # A dictionary is used to store adjacency lists for each elements, and thus construct the graph
+    # This allows for efficent O(1) lookup
+    elements = list(G)
+    adj = {g: [] for g in elements}
+    for g in elements:
+        for x in X:
+            adj[g].append(g * x)
+
+
+    # Initialise parameters for depth-first search
+    cycles = []
+    n = len(elements)
+    e = G.identity()
+    path = [e]
+    visited = set([e])
+
+    # Search for cycle using helper function, and return if found
+    dfs(G, adj, path, visited, n, cycles)
+    if cycles:
+        print(f"Cycle found: {cycles[0]}")
+    else:
+        print("No cycle found")
+    return cycles
+\end{lstlisting}
+
+With these functions defined, simulation code was written to loop over all groups of small order, generating all inverse-closed generating sets, and attempt to detect a Hamiltonian cycle for each one.
+
+\begin{lstlisting}[caption={Simulation loop over all Cayley Graphs on groups of order less than 15}, label={lst:loop}]
+for G in groups:
+    gen_sets = inverse_closed_generating_sets(G)
+    for X in gen_sets:
+        find_ham_cycle(G, X)
+\end{lstlisting}
+
+The results included over a thousand Hamiltonian cycles, but for the readers interest, a table showing a few examples of Hamiltonian cycles in some of the Cayley graphs on small groups is displayed below. 
+\begin{longtable}{p{3.5cm}p{4.5cm}p{7cm}}
+\toprule
+$G$ & $X$ & Hamiltonian Cycle \\
+\midrule
+\endfirsthead
+
+\toprule
+$G$ & $X$ & Hamiltonian Cycle \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{{Continued on next page}} \\
+\midrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+CyclicGroup(3) & {(1,3,2), (1,2,3)} & [(), (1,3,2), (1,2,3)] \\
+CyclicGroup(4) & {(1,4,3,2), (1,2,3,4)} & [(), (1,4,3,2), (1,3)(2,4), (1,2,3,4)] \\
+KleinFourGroup & {(1,2), (3,4)} & [(), (1,2), (1,2)(3,4), (3,4)] \\
+CyclicGroup(5) & {(1,5,4,3,2), (1,2,3,4,5)} & [(), (1,5,4,3,2), (1,4,2,5,3), (1,3,5,2,4), (1,2,3,4,5)] \\
+CyclicGroup(6) & {(1,6,5,4,3,2), (1,2,3,4,5,6)} & [(), (1,6,5,4,3,2), (1,5,3)(2,6,4), (1,4)(2,5)(3,6), (1,3,5)(2,4,6), (1,2,3,4,5,6)] \\
+SymmetricGroup(3) & {(2,3), (1,3)} & [(), (2,3), (1,3,2), (1,2), (1,2,3), (1,3)] \\
+AlternatingGroup(4) & {(1,2)(3,4), (2,4,3), (2,3,4)} & [(), (1,2)(3,4), (1,4,2), (1,3,2), (1,4,3), (1,2,3), (1,3)(2,4), (1,4)(2,3), (1,3,4), (1,2,4), (2,3,4), (2,4,3)] \\
+\end{longtable}
+
+
+\pagebreak

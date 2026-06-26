@@ -1,0 +1,138 @@
+\subsection{Basic Graph Definitions}
+
+The following summarises important early definitions in Graph Theory, that most readers will be familiar with. 
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}
+    % Define the positions of the vertices
+    \foreach \i in {1,2,3,4,5} {
+      \node[circle, fill=black, inner sep=1.5pt] (V\i) at (360/5 * \i:2cm) {};
+    }
+
+    % Connect each pair of vertices
+    \foreach \i in {1,2,3,4,5} {
+      \foreach \j in {\i,...,5} {
+        \ifnum\i<\j
+          \draw (V\i) -- (V\j);
+        \fi
+      }
+    }
+  \end{tikzpicture}
+  \caption{The Complete graph \( K_5 \) with five vertices}
+\end{figure}
+
+\begin{adefinition}[Graph]
+A \emph{Graph} $G = (V, E)$ is formed by a set $V$ of vertices and a set $E \subset V^2$ of pairs $(x,y)$ representing edges between them. 
+\end{adefinition}
+
+For the purposes of this paper, $V$ is assumed to be a finite set $\{v_1, \ldots, v_n\}$. The cardinality of this set, or the number of the vertices, is commonly written as $|V|$.
+
+If the pairs in $E$ are ordered, the graph is directed, otherwise it is undirected. Practically this means that one can traverse an edge in both directions. A simple graph is an undirected graph with the additional requirement that there are no edges $(x,x) \in E$ (i.e.\ there are no edges from a vertex to itself).
+
+\begin{adefinition}[Adjacency and Vertex Degree] 
+Two vertices $x$ and $y$ are called adjacent if there is an edge $e = (x,y) \in E$. 
+
+The degree of $x$, $deg(x)$ is the number of vertices adjacent to $x$
+\end{adefinition}
+
+Two adjacent vertices are also said to be incident to the edge $e = (x,y)$ between them. Graphs in which all vertices have degree $k$ are called $k$-regular, with the additional terms cubic and quartic used for $3$-regular and $4$-regular graphs respectively.
+
+
+%A class $X$ of graphs, is a family of graphs closed under taking induced subgraphs (i.e vertex deletion). $X$ is a class if and only if for any $G \in X, H \leq G, H \in X$. It should be fairly intuitive, that an induced subgraph which appears in $H$, must also appear in $G$. Taking the contrapositive, if a induced subgraph does not appear in $G$, it also does not appear in $H$. This motivates the idea of classes being defined by "forbidden" induced subgraphs. We can define for any graph $G$, the class $X = Free(G)$ of graphs which do not contain G as an induced subgraph, we now give a few examples of how we can characterise families of graphs more concisely with this construction. 
+
+\begin{adefinition}[Subgraphs]
+For a given graph $G=(V,E)$, Let $V' \subset V$ and $E' \subset E$ be subsets of the vertex set and edge set respectively. The graph $G' = (V',E')$ is a subgraph of $G$ (also denoted $G' \subset G$). We call the subgraph: 
+\begin{itemize}
+\item Spanning, if $V'$ = $V$
+\item Induced, if only vertices are deleted (and thus the edges incident to them), and never edges specifically. We will also use the notation $G' \leq G$
+\end{itemize}
+\end{adefinition}
+
+\begin{adefinition}[Paths, Cycles and Connectedness]
+A path in a graph is a sequence of distinct vertices $v_1, ... v_n$ such that the successive vertices are connected by an edge $(v_i, v_{i+1}) \in E(G)$. 
+
+A closed path, where $v_1 = v_n$, is called a cycle, and if there are no tangential edges $(v_i,v_j)$ for $j \neq i \pm 1$, the cycle is called chordless.
+
+A graph is connected, if for any two vertices $x,y \in V$. there is some path between them.
+
+A connected component of a graph is a the induced subgraph on a maximal set of vertices such that the resulting induced subgraph is connected. 
+\end{adefinition}
+
+Connected graphs only have one connected component, while graphs that are disconnected have multiple.
+
+A few important graph families to know are the following:
+\begin{itemize}
+\item The complete graphs $K_n$, in which each of the $n$ vertices is connected by an edge to each other vertex
+\item The cycle graphs $C_n$, in which the $n$ vertices form a chordless cycle
+\item The hypercube graph $Q_n$, in which each of the vertices correspond to the $2^n$ possible binary strings, which are adjacent if and only if their correspondent strings differ by exactly one digit in the string.
+\end{itemize}
+
+\begin{adefinition}[Trees, Spanning Trees and Forests]
+A connected graph without cycles is called a tree.
+
+A spanning tree of a connected graph $G$ is a subgraph $G' \subset G$ such that
+\begin{itemize}
+\item $G'$ is a tree
+\item $G'$ includes each vertex in the original graph
+\end{itemize}
+
+A disconnected graph in which all the connected components are trees, or more simply, a graph without cycles, is intuitively enough, referred to as a forest.
+\end{adefinition}
+
+A spanning tree for a given connected graph can always be created by iteratively deleting a single edge from a cycle until there are no more present in the graph.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=5pt},scale=1.2]
+
+% Draw a single tree (on the left)
+\node[vertex] (A) at (0,0) {};
+\node[vertex] (B) at (-1,-1) {};
+\node[vertex] (C) at (1,-1) {};
+\node[vertex] (D) at (-1.5,-2) {};
+\node[vertex] (E) at (-0.5,-2) {};
+
+% Tree edges
+\draw (A)--(B)--(D);
+\draw (B)--(E);
+\draw (A)--(C);
+
+% Label for Tree
+\node at (0,-2.7) {Tree};
+
+% Draw forest (on the right)
+% First tree in forest
+\node[vertex] (F1) at (4,0) {};
+\node[vertex] (F2) at (3,-1) {};
+\node[vertex] (F3) at (5,-1) {};
+\draw (F1)--(F2);
+\draw (F1)--(F3);
+
+% Second tree in forest
+\node[vertex] (F4) at (6,-0.5) {};
+\node[vertex] (F5) at (6.5,-1.5) {};
+\node[vertex] (F6) at (5.5,-1.5) {};
+\draw (F4)--(F5);
+\draw (F4)--(F6);
+
+% Third tree in forest (single vertex)
+\node[vertex] (F7) at (7.5,-1) {};
+
+% Label for Forest
+\node at (5.5,-2.7) {Forest};
+
+\end{tikzpicture}
+\caption{A tree (left) and a forest consisting of three disjoint trees (right).}
+\label{fig:tree_and_forest}
+\end{figure}
+
+\begin{adefinition}[Bipartite Graphs]
+A graph $G = (V,E)$ is called bipartite if the vertex set can be partitioned into two disjoint sets $V_1, V_2$ such that $V = V_1 \cup V_2$, and for any $u,v \in V_i$ for $i = 1,2$ there is no edge between $u$ and $v$. 
+\end{adefinition}
+
+It is a standard result (Bollobas [18]) in graph theory that a graph is bipartite if and only if it contains no cycles of odd length.
+
+The concept of a bipartite graph can be generalised to a $k$-partite graphs by instead requiring k partite sets $V_1, \ldots , V_k$. If such a partition exists for some graph, we may also say it is $k$-colourable. In other words, if we coloured all vertices in each partite set the same colour, no two adjacent vertices would have the same colour. The minimum number $k$ for which a graph $G$ is $k$-colourable is known as the chromatic number $\chi (G)$.
+
+\pagebreak

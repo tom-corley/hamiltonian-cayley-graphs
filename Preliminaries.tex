@@ -1,0 +1,307 @@
+\clearpage
+\section{Preliminaries}
+First, a solid but concise grounding in the two key ingredients which make up a Cayley Graph: a graph, and a group, and then a brief overview of how the two interact.
+\subsection{Graphs}
+This dissertation assumes some fundamental definitions in Graph Theory, readers may refer to Appendix A for a brief summary of these.
+\begin{definition}[Hamiltonicity]
+A Hamiltonian cycle (path) in a graph is a cycle (path) which visits every vertex exactly once.
+
+A graph is called Hamiltonian if it contains a Hamiltonian cycle
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.5, vertex/.style={circle, draw, fill=black, inner sep=1pt, minimum size=5pt}]
+
+% Place vertices (positions chosen manually to be non-obvious)
+\node[vertex] (A) at (0,2) {};
+\node[vertex] (B) at (1,1.5) {};
+\node[vertex] (C) at (2,2.2) {};
+\node[vertex] (D) at (3,1.8) {};
+\node[vertex] (E) at (4,2.5) {};
+\node[vertex] (F) at (4,1) {};
+\node[vertex] (G) at (3,0) {};
+\node[vertex] (H) at (2,0.5) {};
+\node[vertex] (I) at (1,0) {};
+\node[vertex] (J) at (0,0.8) {};
+\node[vertex] (K) at (1.5,1.2) {};
+\node[vertex] (L) at (2.5,1) {};
+
+% Edges (complex connections)
+\draw (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(A);
+\draw (B)--(K)--(H);
+\draw (K)--(D);
+\draw (C)--(L)--(G);
+\draw (L)--(F);
+\draw (I)--(K);
+\draw (J)--(B);
+\draw (E)--(G);
+
+% Hamiltonian cycle (highlighted in red, non-obvious path)
+\draw[thick,red] (A)--(J)--(I)--(H)--(K)--(B)--(C)--(L)--(F)--(E)--(D)--(G)--(A);
+
+\end{tikzpicture}
+\caption{A Hamiltonian graph on 12 vertices with edges highlighted in red forming a possible Hamiltonian Cycle}
+\label{fig:hamiltonian_non_obvious}
+\end{figure}
+
+%Note that all Hamiltonian graphs are necessarily connected, as by traversing the cycle you can get from any vertex to any other. Also, as can be seen in the example above, there are often multiple choices of Hamiltonian cycle in a given Hamiltonian graph.
+
+%Spanning trees will be of some significance later in the dissertation, where we consider their presence in Cayley Graphs.
+
+\begin{definition}[Graph Homomorphism]
+For two graphs $G_1 = (V_1,E_1)$, $G_2 = (V_2, E_2)$, a map $f:V_1\to V_2$ is a graph homomorphism if for any $u,v \in V_1$, if $(u,v) \in E_1$ then $(f(u), f(v)) \in E_2$. 
+\end{definition}
+
+The notation $x^f$ to denote the image of a vertex $x$ under a map $f$ is also sometimes used, which will make more sense when group actions are introduced subsequently. Homomorphisms can also be used to provide concise alternative definitions of familiar graph properties. For example, a graph $G = (V,E)$ is bipartite if there exists a homomorphism $f:V \to K_2$ and more generally $k$-colourable if there is a homomorphism $f:V \to K_k$. 
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[vertex/.style={circle, draw, inner sep=1.5pt, minimum size=7pt}]
+
+% Left graph vertices (properly 3-coloured)
+\node[vertex, fill=red]   (A) at (0,1.5) {};
+\node[vertex, fill=green] (B) at (1,2.5) {};
+\node[vertex, fill=blue]  (C) at (1,0.5) {};
+\node[vertex, fill=red]   (D) at (2,1.5) {};
+\node[vertex, fill=blue]  (E) at (3,2.5) {};
+\node[vertex, fill=green] (F) at (3,0.5) {};
+\node[vertex, fill=red]   (G) at (4,1.5) {};
+
+% Left graph edges (adjusted to allow proper colouring)
+\draw (A)--(B)--(D)--(E)--(G);
+\draw (A)--(C)--(D)--(F)--(G);
+\draw (B)--(E);
+\draw (C)--(F);
+
+% Horizontal arrow (homomorphism)
+\draw[-{Stealth[length=3mm, width=2mm]}, thick] (4.7,1.5)--(6.3,1.5)node[midway,above]{$f$};
+
+% Right side K3 (properly 3-coloured)
+\node[vertex, fill=red]   (R) at (7.5,2.5) {};
+\node[vertex, fill=green] (G1) at (9,1.5) {};
+\node[vertex, fill=blue]  (B1) at (7.5,0.5) {};
+
+% Edges of K3
+\draw[thick] (R)--(G1)--(B1)--(R);
+
+\end{tikzpicture}
+\caption{Visualisation of a graph 3-colouring as a homomorphism onto the complete graph \(K_3\). Vertices are mapped by displayed colour onto vertices of the triangle.}
+\label{fig:proper_3colour_hom_K3}
+\end{figure}
+
+Crucially, in a graph homomorphism, vertices which may not have been adjacent to each other in the pre-image, may now be adjacent in the image. So there is potential for significant distortion of a graphs structure through the application of a graph homomorphism. By changing the one-way implication on adjacency to an if and only if, a stronger type of map which preserves structure completely arises.
+
+\begin{definition}[Graph Isomorphism]
+For two graphs $G_1 = (V_1,E_1)$, $G_2 = (V_2, E_2)$, a map $f:V_1\to V_2$ is a graph isomorphism if for any $u,v \in V_1$ we have that 
+\begin{align*}
+(u,v) \in E_1 \iff (f(u), f(v)) \in E_2. 
+\end{align*}
+\end{definition}
+
+ 
+An isomorphism from a graph to itself is called an automorphism, and we will denote the set of such maps for a given graph $G$ by $Aut(G)$. We will later show that this set is a group under composition of maps. A number of important properties are preserved under graph isomorphisms. One example is the degree of a vertex, since by the definition of a graph isomorphism for $x,y \in V$, $x$ is adjacent to $y$ if and only if $x^f$ is adjacent to $y^f$ for the given isomorphism $f$.
+
+It can be difficult to count graphs up to isomorphism, so it is standard to instead number the vertices from $1$ to $n$ and simply count possible combinations of edges, although this results in many graphs which are structurally equivalent being counted multiple times under different vertex labellings. The number of labelled graphs on $n$ vertices is $\Gamma (n) = 2^{\binom{n}{2}}$, as we must choose independently whether each of the $\binom{n}{2}$ possible edges is present. Labelled graphs are especially helpful for determining the prevalence of certain properties among all possible graphs, which leads to the following definition, used later in the dissertation to quantify a property being near-ubiquitous.
+
+\begin{comment}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Number of Vertices & Labelled Graphs & Graphs up to Isomorphism \\
+\midrule
+1 & 1 & 1 \\
+2 & 2 & 2 \\
+3 & 8 & 4 \\
+4 & 64 & 11 \\
+5 & 1024 & 34 \\
+6 & 32768 & 156 \\
+\bottomrule
+\end{tabular}
+\caption{The number of simple graphs, both labelled and up to isomorphism on a given small number of vertices.}
+\label{tab:labelled_vs_unlabelled_graphs}
+\end{table}
+\end{comment}
+
+\begin{definition}
+A property is satisfied by ``almost all" graphs if
+\begin{align}
+\lim_{n \to \infty} \left( \frac{P(n)}{\Gamma (n)} \right)
+\end{align}
+where $P(n)$ denotes the number of labelled graphs on $n$ vertices satisfying the given property.
+\end{definition}
+
+There is one more important class of maps between graphs that we will use.
+
+\begin{definition}[Graph Retraction]
+A graph retraction is a graph homomorphism $f:V\to Y$ where $Y\subset V$ is a subset of the vertex set, such that the restriction $f\restriction_Y \to V(Y)$ onto the subset is the identity.
+\end{definition}
+
+A retraction collapses a graph inwards onto of its subgraphs, while preserving existing adjacency relations, and fixing the vertices of the subgraph in place. One example of a graph retraction is illustrated below. Alternatively, one can retract a bipartite graph onto any of its edges, as in the earlier graph homomorphism example, or, rather mundanely, the identity map onto the full vertex set is itself a retraction. 
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.5, vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=5pt}]
+
+    % Inner square vertices (C4 subgroup)
+    \node[vertex] (A) at (45:1) {};
+    \node[vertex] (B) at (135:1) {};
+    \node[vertex] (C) at (225:1) {};
+    \node[vertex] (D) at (315:1) {};
+
+    % Outer square vertices
+    \node[vertex] (E) at (45:2) {};
+    \node[vertex] (F) at (135:2) {};
+    \node[vertex] (G) at (225:2) {};
+    \node[vertex] (H) at (315:2) {};
+
+    % Inner square edges
+    \draw (A)--(B)--(C)--(D)--(A);
+
+    % Outer square edges
+    \draw (E)--(F)--(G)--(H)--(E);
+
+    % Diagonals connecting squares
+    \draw (A)--(E);
+    \draw (B)--(F);
+    \draw (C)--(G);
+    \draw (D)--(H);
+
+    % Retraction mappings (red arrows shifted clockwise)
+    \draw[-{Stealth[length=2mm,width=2mm]}, red, thick, bend left=20] (F) to (A);
+    \draw[-{Stealth[length=2mm,width=2mm]}, red, thick, bend left=20] (E) to (D);
+    \draw[-{Stealth[length=2mm,width=2mm]}, red, thick, bend left=20] (H) to (C);
+    \draw[-{Stealth[length=2mm,width=2mm]}, red, thick, bend left=20] (G) to (B);
+
+    \end{tikzpicture}
+    \caption{A retraction of the hypercube $Q_8$ onto the four-cycle $C_4$, with the inner square vertices fixed, and the red arrows showing how the outer ones are mapped inwards while preserving adjacencies.}
+    \label{fig:Q8_retraction}
+\end{figure}
+\subsection{Groups}
+
+For brevity, we assume of the reader the basic notions of a group, subgroups, and the order of an element, as well as group homomorphisms and isomorphisms. A suitable introductory reference for those interested is the following by Serre [10]. However, we will briefly underline group actions both to introduce notation, and go on to some more intermediate ideas. 
+
+\begin{definition}[Group Action]
+Let $G$ be a group and $V$ be a set. $G$ is said to act on $V$ if there is a homomorphism $\phi : G \to Sym(V)$, where each $g \in G$ permutes the elements of $V$ such that the following two properties hold.
+\begin{itemize}
+\item $v^{1_G} = v$ for all $v \in V$
+\item $v^{gh} = (v^g)^h$ for all pairs $g,h \in G$ and elements $v \in V$. 
+\end{itemize} 
+We will refer to the image of an action of $G$ on $V$ as $G^V$, which is itself a permutation group within $Sym(V)$.
+\end{definition}
+
+We have chosen $V$ instead of the typical $X$ or $\Omega$ in the above, because our set will usually be the vertices of a graph. We now recall the definitions of an orbit and a stabiliser, for some $v \in V$, as well as the kernel and support of an action.
+\begin{definition}[Orbit, Stabiliser, Kernel, and Support]
+We define the following objects for a given action:
+\begin{itemize}
+
+\item The orbit of $v$ under the action is $v^G = \{v^g : g \in G\}$
+\item The stabiliser of $v$ under the action is $G_v = \{g \in G: v^g = v\}$
+\item The kernel of the action is $Ker(G^V) = \bigcap_{v \in V} G_v$
+\item The support of a permutation $g$ in an action of $G$ on $X$ is $supp_g(X) =\{x \in X: x^g \neq x\}$, the set of elements a given permutation does not fix.
+\end{itemize}
+\end{definition}
+
+Intuitively, the orbit of an element is the set of elements it can be sent to by the group acting on it, the stabiliser is the subgroup of $G$ which fixes (or "stabilises") $v$ under the action, and the kernel is the subgroup of $G$ which fixes every single element of the set under the action. We now recall a further two important fundamental results on group actions, which we will not prove here, before reviewing a few of the properties an action can have.
+
+\begin{lemma}
+(Orbit-Stabiliser) For any action $G^V$, and an element $v \in V$ we have
+\begin{align*}
+|G| = |G_v||v^G|
+\end{align*}
+\end{lemma}
+
+\begin{lemma}
+(Not Burnside) If G acts on V, then the number of orbits of $G$ on $V$ is the average number of points fixed by an element of G. Formally
+\begin{align*}
+|\{v^G : v \in V\}|  = \frac{1}{|G|} \sum_{g \in G} |\text{fix}_V(g)|
+\end{align*}
+where $fix_V(g)$ is the set of elements of $V$ which are fixed under some permutation of the action $g \in G$.
+\end{lemma} 
+
+\begin{definition}[Action Properties]
+An action is considered: 
+\begin{itemize}
+\item \textit{faithful}, if $Ker(G^V) \cong 1$, meaning there is no non-identity element of the group which fixes every element.
+\item \textit{trivial}, if the action completely fixes $V$, or formally $Ker(G^{V}) = G$.
+\item \textit{transitive}, if for any two elements $x, y\in V$ there is some $g\in G$ such that $x^g = y$.
+\item \textit{semiregular}, (sometimes also called \textit{free}), if for all $g \in G\setminus \{1_G\}$ and $v \in V$, $v^g \neq v$, or in other words, no non-identity element of $G$ fixes any elements of the set. This is a stronger condition than an action being faithful
+\item \textit{regular}, if it is both semiregular and transitive
+\end{itemize}
+\end{definition}
+
+If a group acts semiregularly on a set, the stabiliser of every element is trivial, so it follows from the upcoming Orbit-Stabiliser Theorem that each orbit (possibly only one) has size $|G|$. On the other hand, if an action is transitive, there is one orbit of size $|V|$, thus for a regular action, we must have $|G| = |V|$. We will need one more result on the connection between orbits and stabilisers for a later proof involving graph retractions.
+
+\begin{lemma}
+Let $G$ be a group acting on a set $V$, and let $x,y \in V$ be two elements contained in the same orbit of the action. Then:
+\begin{itemize}
+\item The set of permutations in the action mapping $x$ to $y$ are all contained within one right coset of $G_x$
+\item For any right coset $G_xg$, any two elements of the coset map $x$ to the same other element. 
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Since $x$ and $y$ are in the same orbit, we have that there is some $g \in G$ such that $x^g = y$. Since $g$ does not fix $x$, it is in a coset of the stabiliser, namely $G_xg$. Now assume some other $h \in G$ also satisfies $x^h = y$. We then have that
+\begin{align*}
+x^{g} = x^{h} \iff x = x^{gg^{-1}} = x^{hg^{-1}}
+\end{align*}
+and so we have that $hg^{-1} \in G_x \iff h \in G_x g$, and thus all elements mapping $x$ to $y$ are contained in the same coset.
+
+For the second part, note that any element in the coset $G_xg$ is of the form $hg$, where $h \in G_x$, and thus $x^{hg} = (x^h)^g = x^g$. It follows that all of them map $x$ to $x^g$.
+\end{proof}
+
+ 
+ % This leads to the generalised concept of n-transitivity, which has the increasingly strong requirement that for any n pairs $x_1, \ldots, x_n$ and $y_1, \ldots, y_n$ there is some single $g \in G$ for which $x_i^g = y_i$ for all $i = 1, \ldots ,n$.
+
+\subsection{Actions on Graphs}
+
+What we are most interested in however, is how we can define a group action on a graph itself. As mentioned previously, for a given graph $G$, the set of graph automorphisms $Aut(G)$ form a group under composition.
+\begin{lemma}
+The set of graph automorphisms of a graph $Aut(G)$ is a group under composition, and thus a subgroup of $Sym(V)$.
+\end{lemma}
+
+\begin{proof}
+We show closure, identity, and inverses. Fix $f,g \in Aut(G)$. $f \circ g$ is the composition of two bijections, and thus injective and surjective, so we need only to check the adjacency property. To do this fix $u,v \in V$. Using first that $f$ is a graph isomorphism, and second that $g$ is also one, we have
+\begin{align*}
+(u, v) \in E(V) \iff (f(u), f(v)) \in E(V) \iff (g(f(u)), g(f(v))) \in E(V) .
+\end{align*}
+Thus $f \circ g \in Aut(G)$.
+The map $1_{Aut(G)}: V \to V$ defined by $1_{Aut(G)}(v) = v$ for all $v \in V$ is clearly a graph automorphism satisfying $f \circ 1_{Aut(G)} = f = 1_{Aut(G)} \circ f$ , so we have an identity. Any graph automorphism $f$ is a bijection and therefore has an inverse $f^{-1}$. These also preserve adjacency since
+\begin{align*}
+(f^{-1}(u), f^{-1}(v)) \in E(V) \iff (f(f^{-1}(u)), f(f^{-1}(u))) = (u,v) \in E(V)
+\end{align*}
+where we used that $f$ is a graph automorphism. Thus $f^{-1} \in Aut(G)$ and we are done.
+\end{proof}
+
+$Aut(G)$ then induces an action on $V$, as the two required properties of an action clearly hold by $v^{1_{Aut(G)}} = v$ and the associativity of $Aut(G)$ respectively. This can in fact be extended to an action on subsets of the vertices if we go on to define a map on the collection of subsets of $\{S : S \subset V \}$ by $S^g = \{s^g : s\in S\}$, resulting in an action on the power set $2^V$. Furthermore, since each $g \in G$ permutes the elements of $V$, we have that $|S|=|S^g|$, so we may also induce an action on the subsets of some fixed size $k$.
+
+In practice, structural symmetry in graphs is actually quite rare, and increasingly so as the number of vertices of graphs increase asymptotically. This motivates the following definition.
+
+\begin{definition}
+A graph $G$ is called asymmetric if it has no non-trivial automorphisms, or equivalently $Aut(G) \cong 1$
+\end{definition}
+
+It turns out in fact, that "almost all" graphs are asymmetric. This is explained and proven in some detail in Appendix B. In contrast to the above, we now define a property which some highly symmetric graphs possess, most notably Cayley Graphs, which are the topic of the following chapter.
+
+
+
+%Asymmetric graphs may be One interesting class of asymmetrical graphs are a subset of the Halin graphs. These are constructed by taking a tree with no vertices of degree two, and n leaves, and joining up the leaves in order to form an n-cycle around the tree. Here are a few examples on a small number of vertices.
+
+%Let G be a transitive permutation group acting on $V$, then $G$ acts on the ordered pairs $V \times V$,  and we call the orbits on these orbitals.
+
+%The diagonal orbital is the set $\{(v,v): v \in V\}$, which contains all possible $v$ since the action on $V$ is transitive. We can define the transpose of a subset $\Omega \subset V \times V$ to be $\Omega^T := \{(y,x): (x,y) \in \Omega \}$
+
+\begin{definition}
+A graph $G$ is said to be vertex-transitive, if $Aut(G)$ acts transitively on the graph, meaning that for any two distinct vertices
+$x,y \in V(G)$ in the vertex set, there is some automorphism $g \in Aut(G)$ such that $x^g = y$. 
+\end{definition}
+
+Another way of thinking about this property is that it guarantees that all the vertices of a graph are structurally equivalent. One obvious consequence (or indeed pre-requisite) of vertex-transitivity is the regularity of a graph, as isomorphisms and thus automomorphisms must preserve vertex degree. The following are examples of vertex-transitive graphs:
+\begin{itemize}
+\item The complete graphs on $n$ vertices, $K_n$. Since every vertex is adjacent to every other, swapping any two will clearly preserve all of the adjacencies. In fact, we have $Aut(K_n) \cong Sym(n)$
+
+\item The hypercube $Q_n$ on the set of binary sequences of length $n$, or equivalently $\mathbb{Z}_2^n$. Fix $x, y \in \mathbb{Z}_2^n$, and take their difference modulo $2$ $z = x - y$, in order to define the map $g$ by $v \mapsto v + z$. Clearly, two vertices $u, v \in \mathbb{Z}_2^n$ are adjacent in $Q_n$ if and only if $u + z$ and $v + z$ also are, so $g$ is an automorphism. Furthermore, $x \mapsto x + z = x + y - x = y$, so it follows by defining $2^n$ such automorphisms for each possible $z = x - y$, that $Aut(Q_n)$ is transitive. Another type of automorphism on $Q_n$ involves permuting the coordinates according to some permutation in $\mathrm{Sym}(n)$. A fascinating proof of Hararay [11] shows further that $\mathrm{Aut}(Q_n) \cong \mathbb{Z}_2^n \rtimes S_n$, commonly called the hyperoctrahedral group.
+
+\item Finally, the family of cycles on $n$ vertices, $C_n$, are vertex transitive. The automorphism corresponding to shifting each of the vertices clockwise by one can be applied repeatedly to garner an automorphism mapping an arbitrary vertex to an arbitrary other. Thus $Aut(C_n)$ is vertex-transitive. The full automorphism group of $C_n$ also contains some reflections, and in fact $Aut(C_n) \cong D_n$, the dihedral group of symmetries on a polygon of $n$ vertices.
+\end{itemize}
+
